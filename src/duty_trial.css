@@ -1,0 +1,16 @@
+dialog:has(#dtPanel){width:790px;color:#e7efee;scrollbar-width:thin;scrollbar-color:#3c5a58 transparent}
+dialog:has(#dtPanel) #box>.row:first-child{margin-top:0;justify-content:space-between}
+#dtPanel button{margin:0}
+#dtPanel :disabled{opacity:.45;cursor:default}
+#dtPanel summary{color:#95d7c8;margin:8px 0 0}
+#dtPanel .dtBrief,#dtReview,#dtResult:not(:empty){padding:16px;border:1px solid #304a47;border-radius:10px;background:#0b1719}
+#dtPanel .dtBrief b{display:block;color:#b6f0a5;margin-bottom:8px}
+#dtPanel :is(p,.dtBrief div){margin:4px 0;font-size:13px}
+#dtPanel .dtEntry{margin-bottom:6px}
+#dtPanel textarea{height:130px;resize:vertical}
+#dtPanel button[hidden],#dtReview[hidden]{display:none}
+#dtPanel pre,#dtPanel .dtDraft{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:36vh;font:inherit;background:#121f23;padding:12px;border-radius:8px;margin:10px 0}
+#dtPanel blockquote{border-left:2px solid #66ceb9;padding:5px 10px;margin:10px 0;color:#bce0d8}
+#dtResult:not(:empty){margin-top:12px}
+#dtPanel #dtReview .row{margin:0}
+@media(max-width:550px){#dtPanel .row{justify-content:space-between}#dtPanel .dtEntry select{width:100%}}

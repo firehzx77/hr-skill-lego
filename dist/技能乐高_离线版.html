@@ -1,0 +1,224 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>技能乐高 · 组织人机分工沙盘</title><style>*{box-sizing:border-box}body{margin:0;background:#090f12;color:#e5eeec;font:14px/1.6 "Microsoft YaHei",sans-serif;color-scheme:dark}header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{min-height:76px;padding:10px 3%;border-bottom:1px solid #243337;background:#0e161a}strong{font-size:21px}i,em{font-style:normal;color:#b7f279;font-weight:bold}i{display:inline-block;background:#b7f279;color:#101a14;padding:0 7px;border-radius:8px;margin-right:6px}span{flex:1}main{width:94%;max-width:1760px;margin:auto}small,footer{color:#9ab0b4;font-size:12px}footer{padding:25px 0}.row{margin:12px 0}h2,h3{margin:4px 0}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #2b3a3f;background:#172226;padding:7px 13px;border-radius:8px;max-width:100%;accent-color:#b7f279}button,summary,select{cursor:pointer}button:hover,.on{color:#b7f279;border-color:#719451}.primary{background:#b7f279;color:#112113;font-weight:bold}.primary:hover{background:#d4ffa9;color:#152013}.metrics,.grid,.wall{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}section,dialog{background:#111a1e;border:1px solid #223136;padding:16px;border-radius:14px;min-width:0;overflow-wrap:anywhere}.metrics section{color:#a1b6ba;padding:12px 20px}.metrics strong{display:block;font:600 32px/1.3 Arial;color:#ecf5f3}.metrics section:nth-child(2) strong{color:#b7f279}.metrics section:nth-child(3) strong{color:#64dfbe}#controls{margin-top:14px;padding:1px 20px}#slider{width:min(32vw,480px);padding:0}nav{margin:14px 0;border-bottom:1px solid #27373b}nav button,.title{background:none;border:none;font-weight:bold;border-radius:0;padding:12px;color:#a1b4b9}.active{color:#b7f279;border-bottom:2px solid}.wall{grid-template-columns:minmax(0,1fr) 260px}.lanes,.tray{display:flex;overflow:auto;gap:12px;padding-bottom:14px;scrollbar-color:#46605a transparent}.lane,.tray .brick{flex:0 0 205px}.lane{display:flex;flex-direction:column;padding:10px;text-align:center}.title{color:white;font-size:15px;padding:5px}.space{flex:1;border:1px dashed #2c514b;border-radius:8px;color:#64dfbe;display:grid;place-items:center;margin-top:10px;padding:6px;min-height:42px}.brick{background:color-mix(in srgb,var(--c) 8%,#121c20);border-left:3px solid var(--c);border-radius:8px;margin-top:9px;overflow:hidden}.brick button{text-align:left;background:none;border:none;width:100%;padding:9px 11px;font-size:13px;overflow-wrap:anywhere}.brick small{display:block;color:var(--c);font-size:11px}.brick small:first-child{display:flex;justify-content:space-between;margin-bottom:4px}.brick small:first-child:after{content:"● ● ●";opacity:.5;letter-spacing:1px}.brick select{width:100%;font-size:12px}.dock details{padding:14px 0;border-bottom:1px solid #29373b}.dock button{margin-top:12px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr))}.grid p{color:#94daba}meter{width:100%;height:19px}.chart{overflow:auto}.chart svg{width:100%;min-width:960px;height:auto}g:hover path{opacity:.18}g:hover path:hover{opacity:1}dialog{width:580px;max-width:94%;padding:22px}dialog::backdrop{background:#020709c9}dialog button{margin:5px}dialog label{display:block;margin:10px 0}dialog input:not([type=checkbox]),textarea{width:100%}textarea{height:170px}#out{height:45vh}#drop{border:1px dashed #759e86;padding:16px;border-radius:12px}aside{position:fixed;bottom:20px;left:5%;background:#b7f279;color:#13241b;padding:12px;border-radius:8px}button{overflow-wrap:anywhere} @media(max-width:980px){.wall{grid-template-columns:100%}.metrics{grid-template-columns:repeat(2,1fr)}header small{display:none}#slider{width:100%}}@media(max-width:600px){header strong{width:100%}header span,.row span{display:none}button,select{padding:6px;font-size:12px}.metrics section{padding:10px;font-size:12px}.metrics strong{font-size:25px}nav button{width:47%;padding:9px 0}.row{gap:6px}.lane{flex-basis:185px}header{gap:5px}}
+#view{overflow:clip}.grid{overflow:clip}
+.metricHelp{position:relative;display:inline-block;max-width:100%}
+.metricHelp button{background:none;padding:0;border:0;color:#b6c8ca;text-align:left}
+.metricHelp b{display:inline-grid;place-items:center;border:1px solid #789499;border-radius:50%;width:15px;height:15px;font:11px Arial}
+.metricHelp [role=tooltip]{display:none;position:absolute;top:100%;left:0;width:min(285px,80vw);padding:12px;background:#203136;border:1px solid #516c70;border-radius:10px;color:#edf5f3;font-size:13px;box-shadow:0 8px 26px #0007;z-index:5}
+#top .row .metricHelp [role=tooltip],.metrics section:nth-child(3) [role=tooltip]{left:auto;right:0}
+.metricHelp button:focus-visible+[role=tooltip]{display:block}
+@media(hover:hover){.metricHelp:hover [role=tooltip]{display:block}}
+@media(max-width:980px){.metrics section:nth-child(2) [role=tooltip]{left:auto;right:0}.metrics section:nth-child(3) [role=tooltip]{left:0;right:auto}}
+@media(max-width:600px){#top .row .metricHelp [role=tooltip],.metrics .metricHelp [role=tooltip]{position:fixed;top:auto;bottom:14px;left:5%;width:90%}}
+</style>
+<header><strong><i>▦</i> 技能乐高</strong><small>组织人机分工沙盘　·　离线版</small><span></span><button onclick="resetDemo()">示范包</button><button onclick="undo()">↶ 撤销</button><button onclick="save()">保存快照</button><button onclick="exportsBox()">导出 ↗</button><button class=primary onclick="imports()">＋ 导入 JD</button></header>
+<main><div id=top></div><section id=controls><div class=row><b>AI 应用推进强度　<em id=pct></em></b><input id=slider type=range min=0 max=85 step=5 aria-label="AI 应用推进强度"><small id=lines></small><span></span><label><input type=checkbox id=loss>监督折损 15%</label><label><input type=checkbox id=lock>合规锁保护</label></div><div class=row id=presets></div></section>
+<nav></nav><div id=view></div><footer>本机离线计算 · FTE 表示全职等效工时，模拟释放量不代表可裁减人数。关闭前请保存快照。</footer></main>
+<dialog><div id=box></div></dialog><aside hidden></aside><script>const demo={"roles": [{"n": "OD 与组织规划经理", "h": 2, "f": 1, "d": "HR 中心", "tasks": [{"id": "t01", "n": "编制台账维护与月度人力报表核对", "w": 20, "b": 88, "l": false, "k": ["数据核对", "表格建模"], "c": "数据报表与台账清洗"}, {"id": "t02", "n": "岗位说明书编写与格式修订", "w": 20, "b": 76, "l": false, "k": ["结构化写作", "职责界定"], "c": "文档起草与标准化"}, {"id": "t03", "n": "行业标杆组织结构对标与技能盘点", "w": 20, "b": 62, "l": false, "k": ["组织对标", "技能图谱"], "c": "调研分析与洞察"}, {"id": "t04", "n": "跨部门组织诊断访谈与变革共创", "w": 25, "b": 24, "l": true, "k": ["变革引导", "深度访谈"], "c": "高阶业务共创"}, {"id": "t05", "n": "高管层编制预算博弈与汇报拍板", "w": 15, "b": 15, "l": true, "k": ["战略沟通", "权衡决策"], "c": "高阶业务共创"}]}, {"n": "高级招聘专员", "h": 4, "f": 2, "d": "HR 中心", "tasks": [{"id": "t06", "n": "多渠道简历初筛与关键词匹配", "w": 30, "b": 92, "l": false, "k": ["简历解读", "岗位匹配"], "c": "简历筛选与面试初排"}, {"id": "t07", "n": "约面协调、日程提醒与候选人答疑", "w": 20, "b": 90, "l": false, "k": ["流程协调", "政策答疑"], "c": "简历筛选与面试初排"}, {"id": "t08", "n": "结构化面试纪要整理与面评初稿", "w": 15, "b": 84, "l": false, "k": ["信息萃取", "结构归纳"], "c": "会议纪要与信息萃取"}, {"id": "t09", "n": "关键岗位深度访谈与背景事实追问", "w": 20, "b": 35, "l": true, "k": ["事实核验", "深度追问"], "c": "人才深度评估"}, {"id": "t10", "n": "候选人谈薪博弈与 Offer 关系维护", "w": 15, "b": 22, "l": true, "k": ["谈判博弈", "关系经营"], "c": "高阶沟通与谈判"}]}, {"n": "入转调离体验专员", "h": 2, "f": 3, "d": "HR 中心", "tasks": [{"id": "t11", "n": "入职材料核验与档案系统录入", "w": 30, "b": 93, "l": false, "k": ["材料审核", "系统录入"], "c": "档案台账与流程预检"}, {"id": "t12", "n": "跨部门工位/账号/设备待办催办", "w": 25, "b": 89, "l": false, "k": ["流程跟进", "跨组协同"], "c": "档案台账与流程预检"}, {"id": "t13", "n": "异动与离职清单生成及交接提醒", "w": 15, "b": 82, "l": false, "k": ["流程编排", "清单核对"], "c": "档案台账与流程预检"}, {"id": "t14", "n": "新员工30天融入回访与体验优化", "w": 15, "b": 48, "l": false, "k": ["体验设计", "主动关怀"], "c": "员工关怀与融入"}, {"id": "t15", "n": "关键人员离职挽留与敏感原因深谈", "w": 15, "b": 18, "l": true, "k": ["同理沟通", "挽留谈判"], "c": "高阶沟通与谈判"}]}, {"n": "学习与发展主管", "h": 2, "f": 4, "d": "HR 中心", "tasks": [{"id": "t16", "n": "培训报名签到、学时统计与课后问卷汇总", "w": 25, "b": 90, "l": false, "k": ["数据汇总", "运营执行"], "c": "数据报表与台账清洗"}, {"id": "t17", "n": "通用微课脚本与培训讲义初稿编写", "w": 25, "b": 74, "l": false, "k": ["内容开发", "教学脚本"], "c": "文档起草与标准化"}, {"id": "t18", "n": "业务岗位实战模拟案例与剧本共创", "w": 20, "b": 58, "l": false, "k": ["案例设计", "业务理解"], "c": "培训设计与陪练"}, {"id": "t19", "n": "线下工作坊促动引导与高阶复盘带教", "w": 20, "b": 20, "l": false, "k": ["现场促动", "辅导反馈"], "c": "培训设计与陪练"}, {"id": "t20", "n": "培训项目年度 ROI 复盘与高层对齐", "w": 10, "b": 45, "l": false, "k": ["效果评估", "价值呈现"], "c": "调研分析与洞察"}]}, {"n": "人才发展与盘点专员", "h": 2, "f": 5, "d": "HR 中心", "tasks": [{"id": "t21", "n": "人才盘点表格收集、九宫格数据清洗汇总", "w": 30, "b": 88, "l": false, "k": ["数据清洗", "表格汇总"], "c": "数据报表与台账清洗"}, {"id": "t22", "n": "员工技能标签归档与内部项目初匹配", "w": 20, "b": 78, "l": false, "k": ["技能图谱", "供需匹配"], "c": "调研分析与洞察"}, {"id": "t23", "n": "盘点报告与个人 IDP 计划初稿生成", "w": 20, "b": 72, "l": false, "k": ["报告撰写", "发展规划"], "c": "文档起草与标准化"}, {"id": "t24", "n": "盘点校准会引导与偏差质询挑战", "w": 20, "b": 25, "l": true, "k": ["评估校准", "客观质询"], "c": "人才深度评估"}, {"id": "t25", "n": "核心继任者职业辅导与保留对话", "w": 10, "b": 16, "l": true, "k": ["职业辅导", "信任建立"], "c": "高阶沟通与谈判"}]}, {"n": "绩效管理专员", "h": 2, "f": 6, "d": "HR 中心", "tasks": [{"id": "t26", "n": "KPI/OKR 指标收集督办与进度提醒", "w": 25, "b": 89, "l": false, "k": ["周期督办", "规则校验"], "c": "档案台账与流程预检"}, {"id": "t27", "n": "过程绩效事例归集与周/月报纪要摘要", "w": 25, "b": 85, "l": false, "k": ["事例归集", "文本摘要"], "c": "会议纪要与信息萃取"}, {"id": "t28", "n": "考核分布统计与异常评分监测预警", "w": 15, "b": 83, "l": false, "k": ["分布统计", "异常监测"], "c": "数据报表与台账清洗"}, {"id": "t29", "n": "协助业务主管撰写建设性绩效反馈提纲", "w": 15, "b": 60, "l": false, "k": ["反馈提纲", "教练辅助"], "c": "文档起草与标准化"}, {"id": "t30", "n": "低绩效改进面谈与申诉争议现场裁决", "w": 20, "b": 14, "l": true, "k": ["冲突化解", "合规裁决"], "c": "风险合规与争议处置"}]}, {"n": "薪酬福利专员", "h": 2, "f": 7, "d": "HR 中心", "tasks": [{"id": "t31", "n": "考勤异常校验、薪资基础表核算与对账", "w": 35, "b": 91, "l": true, "k": ["薪资核算", "异常校验"], "c": "政策解答与核算"}, {"id": "t32", "n": "社保公积金增减员与个税申报预检", "w": 25, "b": 87, "l": true, "k": ["申报预检", "政策执行"], "c": "档案台账与流程预检"}, {"id": "t33", "n": "调薪方案多情景模拟与成本敏感度测算", "w": 15, "b": 70, "l": false, "k": ["成本测算", "情景模拟"], "c": "调研分析与洞察"}, {"id": "t34", "n": "薪酬公平性诊断与异常差距复核", "w": 15, "b": 55, "l": true, "k": ["公平诊断", "异常复核"], "c": "调研分析与洞察"}, {"id": "t35", "n": "福利采购谈判与关键人才留任激励设计", "w": 10, "b": 24, "l": true, "k": ["激励设计", "商务谈判"], "c": "高阶业务共创"}]}, {"n": "HR 共享服务专员 (SSC)", "h": 4, "f": 8, "d": "HR 中心", "tasks": [{"id": "t36", "n": "制度政策、请假报销与证明开具高频答疑", "w": 40, "b": 95, "l": false, "k": ["政策解读", "高频答疑"], "c": "政策解答与核算"}, {"id": "t37", "n": "证明文件生成、合同续签预警与工单派发", "w": 25, "b": 92, "l": false, "k": ["工单编排", "时限预警"], "c": "档案台账与流程预检"}, {"id": "t38", "n": "工单分类统计与服务 SLA 时效报表", "w": 15, "b": 89, "l": false, "k": ["报表统计", "SLA监测"], "c": "数据报表与台账清洗"}, {"id": "t39", "n": "复杂跨区域特殊政策核查与规则梳理", "w": 10, "b": 62, "l": false, "k": ["跨区政策", "规则梳理"], "c": "政策解答与核算"}, {"id": "t40", "n": "高情绪员工投诉升级安抚与兜底处理", "w": 10, "b": 20, "l": true, "k": ["情绪安抚", "升级兜底"], "c": "员工关怀与融入"}]}, {"n": "员工关系专员 (ER)", "h": 2, "f": 9, "d": "HR 中心", "tasks": [{"id": "t41", "n": "员工诉求工单初分类与访谈纪要摘要", "w": 25, "b": 85, "l": false, "k": ["意图分类", "纪要摘要"], "c": "会议纪要与信息萃取"}, {"id": "t42", "n": "合同到期、试用期与法定时限主动预警", "w": 20, "b": 90, "l": false, "k": ["风险预警", "期限跟踪"], "c": "档案台账与流程预检"}, {"id": "t43", "n": "违纪及争议事件材料梳理与证据清单核对", "w": 20, "b": 68, "l": true, "k": ["证据梳理", "合规核验"], "c": "风险合规与争议处置"}, {"id": "t44", "n": "团队氛围走访与匿名情绪调研洞察", "w": 15, "b": 48, "l": false, "k": ["氛围诊断", "员工洞察"], "c": "员工关怀与融入"}, {"id": "t45", "n": "劳动争议协商谈判与仲裁庭审应对", "w": 20, "b": 12, "l": true, "k": ["争议谈判", "法律应对"], "c": "风险合规与争议处置"}]}, {"n": "人力分析专员", "h": 2, "f": 10, "d": "HR 中心", "tasks": [{"id": "t46", "n": "跨系统人事数据提取、清洗与常规看板更新", "w": 35, "b": 91, "l": false, "k": ["数据清洗", "看板维护"], "c": "数据报表与台账清洗"}, {"id": "t47", "n": "员工敬业度调查文本情感归类与词云统计", "w": 20, "b": 87, "l": false, "k": ["文本分析", "情感归类"], "c": "会议纪要与信息萃取"}, {"id": "t48", "n": "关联业务经营数据生成待验证诊断假设", "w": 20, "b": 66, "l": false, "k": ["假设生成", "业务归因"], "c": "调研分析与洞察"}, {"id": "t49", "n": "组织风险建模与核心预测分析报告撰写", "w": 15, "b": 58, "l": false, "k": ["预测建模", "决策报告"], "c": "调研分析与洞察"}, {"id": "t50", "n": "面向业务一号位的诊断复盘与决策参谋", "w": 10, "b": 22, "l": true, "k": ["决策参谋", "高层沟通"], "c": "高阶业务共创"}]}], "boards": [{"id": "bp01", "n": "HR 前线部署工程师（FDE）", "h": 2, "k": ["流程编排", "技能图谱", "假设生成", "预测建模", "AI提示词与规格"]}, {"id": "bp02", "n": "员工体验与组织发展设计师", "h": 3, "k": ["体验设计", "主动关怀", "情绪安抚", "现场促动", "变革引导", "辅导反馈"]}, {"id": "bp03", "n": "人才决策与风险治理伙伴（战略 HRBP）", "h": 4, "k": ["事实核验", "深度追问", "评估校准", "战略沟通", "合规裁决", "争议谈判", "公平诊断"]}], "p": 40, "lock": true, "loss": false, "log": []};
+function imports(){
+modal('批量导入 · 恢复快照','<p>仅在本机处理。每次最多 50 份，每份不超过 5 MB。快照请单独导入。</p><label id=drop>拖放或点击选择 CSV / XLSX / DOCX / TXT / MD / JSON<input type=file multiple id=files></label><textarea id=paste placeholder="岗位名称：招聘专员&#10;编制：3&#10;负责简历初筛、面试安排及候选人沟通。&#10;===&#10;下一份 JD"></textarea><small>表格首行请包含岗位名称、编制、部门、岗位职责。缺失编制按 1 人估算，请点击岗位名或积木校准。</small><p><label><input type=checkbox id=append>追加到当前组织（默认替换）</label></p>'+btn('开始离线拆解','processFiles()','primary')+btn('下载表格模板',"download('岗位模板.csv','\\ufeff岗位名称,编制,部门,职能,岗位职责\\r\\n招聘专员,3,人才中心,招聘,简历初筛；面试安排；候选人沟通')"))
+$('#drop').ondragover=e=>e.preventDefault();$('#drop').ondrop=e=>{e.preventDefault();$('#files').files=e.dataTransfer.files}
+}
+function csv(s){
+let a=[],r=[],q=false,v=''
+for(let i=0;i<=s.length;i++){let c=s[i]??'\n'
+if(c=='"'){if(q&&s[i+1]=='"'){v+=c;i++}else q=!q}
+else if(!q&&[',','\n','\r'].includes(c)){r.push(v.trim());v='';if(c!=','){if(r.some(Boolean))a.push(r);r=[]}}
+else v+=c}
+return a}
+async function office(buf,word){
+let d=new DataView(buf),u=i=>d.getUint16(i,true),l=i=>d.getUint32(i,true),decode=a=>new TextDecoder().decode(a),p=d.byteLength-22
+while(p>=0&&l(p)!=0x06054b50)p--
+if(p<0)throw Error('请另存为标准 Office 文件')
+let count=u(p+10),files=new Map(),total=0;p=l(p+16)
+for(let i=0;i<count;i++){
+let n=u(p+28),name=decode(buf.slice(p+46,p+46+n)),off=l(p+42)
+files.set(name,[off+30+u(off+26)+u(off+28),l(p+20),u(p+10)]);p+=46+n+u(p+30)+u(p+32)}
+async function xml(name){
+let [start,len,method]=files.get(name),data=buf.slice(start,start+len)
+if(method){let stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')),chunks=[]
+for await(let part of stream){total+=part.length;if(total>24000000)throw Error('解压内容过大');chunks.push(part)}
+data=await new Blob(chunks).arrayBuffer()}
+return new DOMParser().parseFromString(decode(data),'application/xml')}
+const all=(e,k)=>Array.from(e.getElementsByTagNameNS('*',k))
+if(word)return all(await xml('word/document.xml'),'p').map(p=>all(p,'t').map(t=>t.textContent).join('')).join('\n')
+let key='xl/sharedStrings.xml',ss=files.has(key)?all(await xml(key),'si').map(e=>e.textContent):[]
+return all(await xml('xl/worksheets/sheet1.xml'),'row').map(r=>{let a=[];for(let c of all(r,'c')){
+let j=0;for(let x of c.getAttribute('r').replace(/\d/g,''))j=j*26+x.charCodeAt(0)-64
+if(j<1||j>16384)continue
+let v=all(c,'v')[0]?.textContent;a[j-1]=c.getAttribute('t')=='s'?ss[v]:v??c.textContent}return a})
+}
+function parseJD(n,h,d,f,s){
+let a=s.replace(/(?:^|\s)(?:[一二三四五六七八九十\d]+[、.．]|[（(]\d+[）)])/g,'\n').split(/[\n；;。]+/).map(x=>x.replace(/^[#*\s\-]+|^(岗位职责|工作内容|主要职责)[:：]?/g,'').trim()).filter(x=>x.length>=2&&!/领导交办|^任职要求/.test(x))
+if(a.length<3)a=a.flatMap(x=>x.split(/[，,、]/)).filter(x=>x.trim().length>=2)
+if(!a.length)throw Error('未识别到职责，请补充正文')
+if(a.length>8)a.splice(7,a.length,a.slice(7).join('；'))
+let w=a.map(x=>Number(x.match(/(\d+)%/)?.[1])||0),base=a.map(x=>/核心|主导|主要/.test(x)?1.25:/协助|兼任/.test(x)?.7:1),rest=100-w.reduce((x,y)=>x+y,0),den=base.reduce((v,x,i)=>v+(w[i]?0:x),0)
+if(rest<0||rest===0&&den||!den&&rest)w=base.map(x=>100*x/base.reduce((v,b)=>v+b,0))
+w=w.map((x,i)=>Math.max(1,Math.round(x||base[i]*rest/den)));let max=w.indexOf(Math.max(...w));w[max]+=100-w.reduce((v,x)=>v+x,0)
+return {n:n.trim()||'未命名岗位',h:/^[1-9]\d{0,5}$/.test(h)?+h:1,d:d||'导入组织',f:Number(f)>=1&&Number(f)<=10&&Number.isInteger(+f)?+f:Math.max(0,names.findIndex(k=>(f||n).includes(k))),tasks:a.map((n,i)=>{
+let b=Math.min(95,50+15*(n.match(/汇总|统计|报表|台账|录入|核验|初筛|约面|日程|提醒|督办|催办|答疑|咨询|证明|派发|清洗|归类|纪要|摘要|监测|考勤|档案|报名|签到|问卷|标签|预检|续签|开具/g)||[]).length)
+if(/撰写|编写|起草|脚本|大纲|方案|测算|对标|模拟|分析|建模|假设|梳理|设计|调研|盘点|报告|计划|优化/.test(n))b=Math.max(55,Math.min(76,b))
+if(/谈判|博弈|裁决|仲裁|挽留|安抚|促动|共创|决策|拍板|辅导|带教|深谈|申诉|冲突|高层|变革|买单|信任|沟通协调/.test(n))b=Math.max(12,b-30)
+let l=/薪资|薪酬核算|发薪|个税|社保|公积金|劳动争议|仲裁|违纪|裁员|解除|PIP|申诉|敏感|谈薪|Offer|高管|合规|审计|法律/i.test(n)
+let g=[[/争议|仲裁|合规|申诉/,30],[/简历|约面|初筛/,6],[/面试|评估/,9],[/薪资|政策|考勤|答疑/,31],[/纪要|摘要/,8],[/台账|报表|统计|清洗/,1],[/培训|课程/,18],[/关怀|安抚/,14],[/谈判|沟通/,10],[/调研|分析|建模/,48],[/撰写|起草|文档/,2],[/档案|流程|入职|续签/,11],[/决策|战略/,5]].find(([r])=>r.test(n)),t=g&&demo.roles.flatMap(r=>r.tasks)[g[1]-1]
+return {id:uid(),n,w:w[i],l,b,c:t?.c||'综合运营支持',k:t?.k||['流程编排','运营执行']}})}
+}
+function extract(s,name){
+if(typeof s=='string')return s.split(/(?:===+|---+)/).filter(x=>x.trim()).map(x=>parseJD(x.match(/(?:岗位名称|职位名称|职位|岗位)[:：]\s*(.+)/)?.[1]||name,x.match(/(?:HC|编制|招聘人数)[:：]\s*(\d+)/i)?.[1],'','',x.replace(/^[ \t#]*(?:岗位名称|职位名称|职位|岗位|HC|编制|招聘人数)[:：].*$/gmi,'')))
+let head=s.shift()||[],idx=[/^(岗位名称|职位名称|岗位|职位|Role|Title|Position)$/i,/^(编制|人数|HC|编制人数|招聘人数|Headcount)$/i,/^(部门|所属部门|序列|中心|Department|Team)$/i,/^(职能|HR职能|模块|Function)$/i,/^(岗位职责|工作内容|职责描述|JD|Responsibilities|Description)$/i].map(re=>head.findIndex(x=>re.test(x?.trim())))
+if(idx[4]<0)throw Error('表格缺少岗位职责列')
+return s.filter(r=>r[idx[4]]).map(r=>parseJD(...idx.map(i=>r[i]||'')))}
+function valid(s){
+let str=x=>typeof x=='string',arr=a=>Array.isArray(a)&&a.every(str),id=x=>str(x)&&!!x,positive=x=>Number.isSafeInteger(x)&&x>0
+return Array.isArray(s.roles)&&s.roles.length&&Array.isArray(s.boards)&&s.boards.length&&arr(s.log)&&typeof s.lock=='boolean'&&typeof s.loss=='boolean'&&Number.isInteger(s.p)&&s.p>=0&&s.p<=85&&s.boards.every(b=>id(b.id)&&str(b.n)&&positive(b.h)&&arr(b.k))&&s.roles.every(r=>str(r.n)&&str(r.d)&&names[r.f]&&Number.isInteger(r.f)&&positive(r.h)&&Array.isArray(r.tasks)&&sum(r.tasks,'w')===100&&r.tasks.every(t=>id(t.id)&&str(t.n)&&str(t.c)&&arr(t.k)&&positive(t.w)&&Number.isInteger(t.b)&&t.b>=0&&t.b<=100&&typeof t.l=='boolean'&&[undefined,0,1,2].includes(t.o)&&(!t.a||s.boards.some(b=>b.id===t.a))))}
+async function processFiles(){
+let files=[...$('#files').files],paste=val('paste'),append=$('#append').checked,roles=[]
+try{
+if(files.length>50||files.some(f=>f.size>5242880))throw Error('最多 50 份，每份不超过 5 MB')
+for(let f of files){
+let ext=f.name.split('.').pop().toLowerCase(),buf=await f.arrayBuffer(),s
+if(ext=='json'){
+let obj=JSON.parse(await f.text());if(!valid(obj)||files.length!=1||paste)throw Error('请单独导入有效快照')
+record();S=obj;clean();$('dialog').close();render();return}
+if(['docx','xlsx'].includes(ext))s=await office(buf,ext=='docx')
+else if(['csv','txt','md'].includes(ext)){try{s=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{s=new TextDecoder('gb18030').decode(buf)}if(ext=='csv')s=csv(s)}
+else throw Error('请另存为 XLSX、DOCX、CSV 或 TXT')
+roles.push(...extract(s,f.name.replace(/\.\w+$/,'')))}
+if(paste)roles.push(...extract(paste,'粘贴岗位'))
+if(!roles.length)throw Error('请选择文件或粘贴岗位职责')
+change('导入 '+roles.length+' 岗',()=>{if(!append){S=structuredClone(demo);S.roles=[]}S.roles.push(...roles);clean()})
+toast((T.length>500?'已开启轻量模式。':'')+'导入 '+roles.length+' 个岗位，请核对编制、职责和工时')
+}catch(e){toast(e.message.includes('undefined')?'文件格式异常，请另存为标准文件':e.message);let p=document.createElement('p');p.textContent=$('aside').textContent;$('#box').append(p)}}
+
+
+const $=s=>document.querySelector(s),E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'),fmt=x=>x.toFixed(2),sum=(a,k)=>a.reduce((v,t)=>v+t[k],0),uniq=a=>[...new Set(a)],uid=()=>crypto.randomUUID(),btn=(n,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+E(n)+'</button>',options=(a,v)=>a.map(([x,n])=>'<option value="'+E(x)+'" '+(v==x?'selected':'')+'>'+E(n)+'</option>').join(''),colors=['#b7f279','#64dfbe','#f4b994'],modes=['智能体接管','人机协同','人工保留'],names=['其他','组织规划','招聘','入职','培训','人才发展','绩效','薪酬福利','共享服务','员工关系','人力分析']
+let S=structuredClone(demo),historyStack=[],tab=0,T,G,H,R,F='',D='',only=false,timer
+function toast(n){let a=$('aside');a.hidden=false;a.textContent=n;clearTimeout(timer);timer=setTimeout(()=>a.hidden=true,3600)}
+function modal(title,s){$('#box').innerHTML='<div class=row><h2>'+E(title)+'</h2><span></span>'+btn('×',"$('dialog').close()")+'</div>'+s;$('dialog').showModal()}
+function record(){historyStack.push(JSON.stringify(S));if(historyStack.length>40)historyStack.shift()}
+function change(n,f){record();f();S.log.push(new Date().toLocaleString()+' '+n);$('dialog').close();render()}
+function clean(){F=D='';only=false;tab=0}
+function undo(){if(!historyStack.length)return toast('暂无可撤销操作');S=JSON.parse(historyStack.pop());clean();render()}
+function resetDemo(){change('载入示范包',()=>{S=structuredClone(demo);clean()})}
+document.onkeydown=e=>{if(e.ctrlKey&&e.key.toLowerCase()=='z'&&!$('dialog').open){e.preventDefault();undo()}}
+function calculate(){
+T=S.roles.flatMap((r,i)=>r.tasks.map(t=>{
+let q=r.h*t.w/100,m=!S.p||t.o==1?2:t.o==2||(!(t.l&&S.lock)&&t.b>=100-S.p/2)?0:t.b>=Math.max(35,75-S.p/2)?1:2
+let x=q*[S.loss?.85:1,.4,0][m]
+return {...t,r,i,q,m,x,y:q-x}
+}))
+H=sum(T,'q');R=sum(T,'x')
+G=Array.from(Map.groupBy(T,t=>t.c),([n,a])=>{let x=sum(a,'x'),h=uniq(a.map(t=>t.i)).length;return {n,a,x,h,star:x>=1.5-1e-9||h>=2&&x>=.8-1e-9}}).sort((a,b)=>b.x-a.x)
+}
+function go(i){tab=i;render()}
+const titles=['岗位积木墙','同类任务聚类','新岗位重组','组织流向图']
+function metricHelp(n,i){
+ const tips=[
+ 'HC 统计各岗位的编制人数。沙盘假设每人全职工作，因此 '+Math.round(H)+' 人对应 '+fmt(H)+' FTE 的初始工作量。',
+ '1 FTE 相当于 1 名全职员工的标准工作量。预计可节省 '+fmt(R)+' FTE，已扣除监督工时。释放的时间可用于其他任务，不代表裁员人数。',
+ '仍需人工完成的工作量，包括人工任务、协同把关和监督。按每天 8 小时举例，0.5 FTE 相当于每天 4 小时。',
+ '可释放工作量 ÷ 初始总工作量。当前约为 '+fmt(R)+' ÷ '+fmt(H)+' ≈ '+(100*R/H).toFixed(1)+'%。推进强度是推演参数，人力释放率是计算结果。'
+ ]
+ return '<div class="metricHelp"><button aria-label="查看'+n+'说明" aria-describedby="tip'+i+'" onclick="metricDialog(this)">'+n+' <b aria-hidden="true">?</b></button><div role="tooltip" id="tip'+i+'">'+tips[i]+'</div></div>'
+}
+function metricDialog(el){modal(el.firstChild.textContent,E(el.nextElementSibling.textContent))}
+function render(){
+const old=new Map()
+if(T?.length<=500&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ for(const el of document.querySelectorAll('.lanes .brick,.grid .brick')){
+ const rect=el.getBoundingClientRect()
+ if(rect.right>0&&rect.left<innerWidth&&rect.top<innerHeight&&rect.bottom>0)old.set(el.dataset.j,{rect,el})
+ }
+}
+let pos=$('.lanes')?.scrollLeft||0
+calculate()
+$('#top').innerHTML='<div class=row><h2>'+E(S.roles[0].d||'我的组织')+'</h2><small>'+S.roles.length+' 个岗位　/　'+T.length+' 项任务</small><span></span>'+metricHelp('人力释放率',3)+'<em>'+ (100*R/H).toFixed(1)+'%</em></div><div class=metrics>'+['总编制（HC）','可释放人力（FTE）','需保留人力（FTE）','推荐共建 · Agent'].map((n,i)=>'<section>'+(i<3?metricHelp(n,i):n)+'<strong>'+[Math.round(H),fmt(R),fmt(H-R),G.filter(g=>g.star).length][i]+'</strong></section>').join('')+'</div>'
+$('#slider').value=S.p;$('#pct').textContent=S.p+'%';$('#lines').textContent=S.p?'接管 ≥ '+(100-S.p/2)+'　协同 ≥ '+Math.max(35,75-S.p/2):'基线 · 全部人工'
+$('#loss').checked=S.loss;$('#lock').checked=S.lock
+$('#presets').innerHTML=['现状基线','保守试点','稳健推行','进阶重构'].map((n,i)=>btn(n+' '+i*20+'%','setP('+i*20+')',S.p==i*20?'on':'')).join('')+'<span></span>'+modes.map((n,i)=>'<small style="color:'+colors[i]+'">● '+n+' '+T.filter(t=>t.m==i).length+'</small>').join('')
+$('nav').innerHTML=titles.map((n,i)=>btn('0'+(i+1)+'　'+n,'go('+i+')',tab==i?'active':'')).join('')
+$('#view').innerHTML=[wall,clusters,bench,flow][tab]()
+if($('.lanes'))$('.lanes').scrollLeft=pos
+if(T.length<=500&&old.size){
+ for(const el of document.querySelectorAll('.lanes .brick,.grid .brick')){
+ const prev=old.get(el.dataset.j)
+ if(!prev)continue
+ old.delete(el.dataset.j)
+ const rect=el.getBoundingClientRect(),x=prev.rect.left-rect.left,y=prev.rect.top-rect.top
+ if(x||y)el.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'})
+ }
+ if(!tab)for(const [j,{rect,el}] of old){
+ if(T[j]?.m!==0)continue
+ Object.assign(el.style,{position:'fixed',top:rect.top+'px',left:rect.left+'px',width:rect.width+'px',margin:0,pointerEvents:'none'})
+ document.body.append(el)
+ el.animate([{opacity:1},{opacity:0,transform:'translateX(40px) scale(.85)'}],280).onfinish=()=>el.remove()
+ }
+}
+}
+function setP(v){change('推进强度 '+v,()=>S.p=v)}
+let frame,dragging=false
+$('#slider').oninput=e=>{if(!dragging)record();dragging=true;S.p=+e.target.value;cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
+$('#slider').onchange=()=>{dragging=false;S.log.push('推进强度 '+S.p);render()}
+for(let k of ['loss','lock'])$('#'+k).onchange=e=>change(k+' '+e.target.checked,()=>S[k]=e.target.checked)
+function brick(t,move=false){
+let j=T.indexOf(t)
+return '<div class=brick data-j="'+j+'" style="--c:'+colors[t.m]+'" '+(move?'draggable=true ondragstart="event.dataTransfer.setData(\'text/plain\','+j+')"':'')+'><button onclick="edit('+j+')"><small>'+E(tab?t.r.n:'AI '+t.b)+'　'+(t.l?'🔒':'')+(t.o==1?'强锁':t.o==2?'强推':'')+'</small>'+E(t.n)+'<small>'+ (move?E(t.k.join(' · '))+'　':'')+fmt(move?t.y:t.q)+' FTE '+(move?'': ' · '+t.w+'%')+'</small></button>'+(move?'<select aria-label="移入底板" onchange="assign('+j+',this.value)">'+options([['','待分配'],...S.boards.map(b=>[b.id,b.n])],t.a||'')+'</select>':'')+'</div>'
+}
+function wall(){
+let a=T.filter(t=>(!F||F==t.r.f)&&(!D||D==t.r.d)&&(!only||t.l))
+return '<div class=row><select onchange="F=this.value;render()">'+options([['','全部职能'],...uniq(T.map(t=>t.r.f)).map(f=>[f,names[f]])],F)+'</select><select onchange="D=this.value;render()">'+options([['','全部部门'],...uniq(T.map(t=>t.r.d)).map(d=>[d,d])],D)+'</select><label><input type=checkbox '+(only?'checked':'')+' onchange="only=this.checked;render()">仅风险锁</label><small>筛选仅影响积木墙</small><span></span>'+btn('磁吸聚类 →','go(1)','primary')+'</div><div class=wall><div class=lanes>'+ (Array.from(Map.groupBy(a,t=>t.i)).sort((x,y)=>x[1][0].r.f-y[1][0].r.f).map(([i,z])=>'<section class=lane>'+btn(z[0].r.n,'role('+i+')','title')+'<small>'+z[0].r.h+' HC · 释放 '+Math.round(sum(z,'x')/sum(z,'q')*100)+'%</small><div class=space>↑ '+fmt(sum(z,'x'))+' FTE</div>'+z.filter(t=>t.m).map(t=>brick(t)).join('')+'</section>').join('')||'无匹配任务')+'</div><section class=dock><h3>智能体接收舱 · '+T.filter(t=>!t.m).length+'</h3>'+G.filter(g=>g.a.some(t=>!t.m)).sort((a,b)=>sum(b.a.filter(t=>!t.m),'x')-sum(a.a.filter(t=>!t.m),'x')).map(g=>'<details><summary>'+E(g.n)+'　<em>'+fmt(sum(g.a.filter(t=>!t.m),'x'))+'</em></summary>'+g.a.filter(t=>!t.m).map(t=>brick(t)).join('')+'</details>').join('')+btn('导出工作台蓝图','blueprint()')+'</section></div>'
+}
+const agents={'档案台账与流程预检':'入转调离与风控自动预检','数据报表与台账清洗':'HR 多源数据清洗与经营看板','政策解答与核算':'AskHR 制度办结与预核算','简历筛选与面试初排':'简历初筛与约面协调','会议纪要与信息萃取':'访谈纪要与事例萃取'}
+const agent=g=>(agents[g.n]||g.n)+' Agent'
+function clusters(){return '<div class=grid>'+G.map((g,i)=>'<section><small>'+g.h+' 岗 · '+g.a.length+' 项</small><h3>'+E(g.n)+'</h3>总量 '+fmt(sum(g.a,'q'))+'　<em>释放 '+fmt(g.x)+' FTE</em><p>'+E((g.star?'★ 推荐共建 · ':'')+agent(g))+'</p>'+btn('生成 Agent 规格书','spec('+i+')')+g.a.map(t=>brick(t)).join('')+'</section>').join('')+'</div>'}
+const assigned=b=>T.filter(t=>t.a===b.id&&t.y>0),skills=a=>uniq(a.flatMap(t=>t.k)),gap=b=>b.k.filter(k=>!skills(assigned(b)).includes(k))
+function assign(j,id){if(T[j]&&(!id||S.boards.some(b=>b.id==id)))change('分配 '+T[j].n+' '+id,()=>S.roles[T[j].i].tasks.find(t=>t.id==T[j].id).a=id)}
+function autoFit(clear){change(clear?'清空底板':'预拼装',()=>{for(let t of T){let u=t.r.tasks.find(x=>x.id==t.id);if(clear)u.a='';else if(!t.a&&t.y){let score=b=>b.k.filter(k=>t.k.includes(k)).length,b=S.boards.slice().sort((a,b)=>score(b)-score(a))[0];if(score(b))u.a=b.id}}})}
+function bench(){
+let a=T.filter(t=>!t.a&&t.y)
+return '<div class=row><b>待重组 · '+fmt(sum(a,'y'))+' FTE</b><span></span>'+btn('智能预拼装','autoFit(false)','primary')+btn('全部回托盘','autoFit(true)')+btn('＋ 新角色','board(-1)')+'</div><div class=tray>'+[1,2,0].map(m=>a.filter(t=>t.m==m).map(t=>brick(t,true)).join('')).join('')+'</div><div class=grid>'+S.boards.map((b,i)=>{
+let z=assigned(b),v=sum(z,'y')/b.h
+return '<section ondragover="event.preventDefault()" ondrop="event.preventDefault();assign(parseInt(event.dataTransfer.getData(\'text/plain\')),S.boards['+i+'].id)">'+btn(b.n+' ✎','board('+i+')','title')+'<p>'+fmt(v*b.h)+' / '+b.h+' FTE　'+Math.round(100*v)+'%</p><meter min=0 max=1.2 low=0.8 high=1.05 optimum=1 value="'+v+'"></meter><p>具备 · '+E(skills(z).join('、')||'暂无')+'</p><small>待补 · '+E(gap(b).join('、')||'无')+'</small><p>'+btn('生成新版 JD','jd('+i+')')+'</p>'+z.map(t=>brick(t,true)).join('')+'<small>拖至此处 · 暂无工时的分配将保留 '+T.filter(t=>t.a==b.id&&!t.y).length+' 项</small></section>'}).join('')+'</div>'
+}
+
+function field(n,id,v,type='text'){return '<label>'+n+'<input id="'+id+'" type="'+type+'" value="'+E(v)+'" required></label>'}
+const val=id=>$('#'+id).value.trim(),tags=id=>uniq(val(id).split(/[,，、]+/).map(s=>s.trim()).filter(Boolean))
+function form(n,s,f){modal(n,'<form>'+s+'<p><button class=primary>保存并自动配平</button></p></form>');$('form').onsubmit=e=>{e.preventDefault();f()}}
+function role(i){let r=S.roles[i];form('岗位资料',field('岗名','rn',r.n)+field('编制','rh',r.h,'number')+field('部门','rd',r.d)+'<select id=rf>'+options(names.map((n,i)=>[i,n]),r.f)+'</select>',()=>{if(!val('rn')||+val('rh')<1)return toast('检查岗位和人数');change('编辑岗位 '+r.n,()=>Object.assign(r,{n:val('rn'),h:+val('rh'),d:val('rd'),f:+val('rf')}))})}
+function board(i){let b=S.boards[i]||{n:'',h:1,k:[],id:uid()};form('新角色底板',field('角色','bn',b.n)+field('目标编制','bh',b.h,'number')+field('目标技能（逗号分隔）','bk',b.k.join(',')).replace('required',''),()=>{if(!val('bn')||+val('bh')<1)return toast('检查角色和人数');change('底板 '+val('bn'),()=>{Object.assign(b,{n:val('bn'),h:+val('bh'),k:tags('bk')});if(i<0)S.boards.push(b)})})}
+function edit(j){
+let t=T[j],a=t.r.tasks,u=a.find(x=>x.id==t.id)
+form(t.r.n,field('任务','tn',t.n)+field('工时占比 % · 其他任务按比例调整','tw',t.w,'number')+field('AI 潜力分 0–100','tb',t.b,'number')+field('技能（逗号分隔）','tk',t.k.join(','))+field('聚类','tc',t.c)+'<label><input id=tl type=checkbox '+(t.l?'checked':'')+'> 风险锁</label><select id=to>'+options([[0,'按规则'],[1,'强锁人工'],[2,'强推 AI（覆盖风险锁）']],t.o||0)+'</select>',()=>{
+let w=+val('tw'),b=+val('tb'),others=a.filter(x=>x!==u)
+if(!val('tn')||!val('tc')||!tags('tk').length||b<0||b>100||w<1||w>100-others.length||!others.length&&w!=100)return toast('检查字段，需为其他任务各保留至少 1%')
+change('校准 '+t.id+' '+val('tn'),()=>{let left=100-w;others.forEach((x,i)=>{x.w=Math.min(left-others.length+i+1,Math.max(1,Math.round(left*x.w/sum(others.slice(i),'w'))));left-=x.w});Object.assign(u,{n:val('tn'),w,b,k:tags('tk'),l:$('#tl').checked,c:val('tc'),o:+val('to')})})
+})}
+function svg(){
+let paths=[],nodes=[],scale=420/H,groups=[new Map(),new Map(),new Map()],edges=[new Map(),new Map()]
+for(let t of T)for(let [m,v] of [[t.m,t.x],[2,t.y]])if(v){
+let g=G.find(g=>g.n===t.c),b=S.boards.find(b=>b.id===t.a)
+let route=[names[t.r.f],['智能体接管','协同提效','人工保留与监督'][m],m==2?(b?'新岗位 · '+b.n:'待重组'):'数字员工池 · '+(g.star?agent(g):'其他')]
+route.forEach((n,i)=>{let key=i===2&&b&&m===2?b.id:n,z=groups[i].get(key)||{n,v:0,c:i?colors[m]:'#91b3ca',x:[14,520,1030][i],out:0,in:0};z.v+=v;groups[i].set(key,z);route[i]=z})
+edges.forEach((a,i)=>{let key=JSON.stringify([route[i].n,route[i+1].n,m,i&&m==2?t.a:'']),e=a.get(key)||{l:route[i],r:route[i+1],m,v:0};e.v+=v;a.set(key,e)})
+}
+let height=510+Math.max(...groups.map(g=>g.size))*32
+groups.forEach((g,i)=>{let y=60;for(let z of g.values()){z.y=y;let h=z.v*scale
+nodes.push('<rect x="'+z.x+'" y="'+y+'" width="10" height="'+h+'" fill="'+z.c+'"/><text x="'+(z.x+17)+'" y="'+(y+Math.max(13,h/2))+'"><title>'+E(z.n)+'</title>'+E(z.n.length>21?z.n.slice(0,20)+'…':z.n)+'　'+fmt(z.v)+'</text>');y+=h+32}})
+for(let a of edges)for(let {l,r,m,v} of a.values()){
+let x=l.x+10,y=l.y+l.out+scale*v/2,w=r.x,d=r.y+r.in+scale*v/2,h=(x+w)/2
+paths.push('<path d="M'+x+' '+y+' C'+h+' '+y+' '+h+' '+d+' '+w+' '+d+'" stroke="'+colors[m]+'" stroke-width="'+scale*v+'"><title>'+E(l.n+' → '+r.n)+' '+fmt(v)+' FTE · '+fmt(v/H*100)+'%</title></path>');l.out+=scale*v;r.in+=scale*v}
+return '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="'+height+'" font-size="16" font-family="Microsoft YaHei,sans-serif" fill="#eef6f4"><rect width="100%" height="100%" fill="#111a1e"/><text x="14" y="30">当前职能 / '+fmt(H)+' FTE</text><text x="520" y="30">人机分工 / '+S.p+'%</text><text x="1030" y="30">目标组织 / '+fmt(H)+' FTE</text><g fill="none" opacity=".62">'+paths.join('')+'</g>'+nodes.join('')+'</svg>'}
+function flow(){return '<div class=row>单位 FTE · 悬停查看流量<span></span>'+btn('导出汇报图','exportsBox()')+'</div><div class=chart>'+svg()+'</div>'}
+function download(n,data){let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function save(){download('技能乐高.lego.json',JSON.stringify(S))}
+function png(){let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?download('组织流向.png',b):toast('请使用 SVG'));URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(new Blob([svg()],{type:'image/svg+xml'}))}
+function exportsBox(){modal('导出工作台',btn('重组蓝图 MD','blueprint()')+btn('任务明细 CSV','csvOut()')+btn('流向 SVG',"download('组织流向.svg',svg())")+btn('高清 PNG','png()')+btn('保存快照','save()')+btn('操作日志',"preview('操作日志',S.log.join('\\n'))"))}
+function csvOut(){download('任务明细.csv','\ufeff'+[['部门','岗位','编制','任务','占比%','评分','风险锁','技能','聚类','分工','释放','保留','新岗位'],...T.map(t=>[t.r.d,t.r.n,t.r.h,t.n,t.w,t.b,t.l,t.k.join('、'),t.c,modes[t.m],fmt(t.x),fmt(t.y),S.boards.find(b=>b.id==t.a)?.n||''])].map(row=>row.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'))}
+function preview(n,s){modal(n,'<textarea id=out readonly>'+E(s)+'</textarea>'+btn('复制',"$('#out').select();document.execCommand('copy')")+btn('下载 MD',"download('草案.md',$('#out').value)"))}
+function spec(i){let g=G[i];preview(agent(g),'# '+agent(g)+'\n\n触发输入：收到 '+uniq(g.a.map(t=>t.r.n)).join('、')+' 的脱敏任务单。\n\n'+g.a.map(t=>'- '+t.n).join('\n')+'\n\n工具调用：读取授权台账，按规则校验并生成结果草案和异常清单。\n\n人工复核：风险锁、缺失字段与异常记录全部转业务负责人确认。\n\n建议验收：抽测 20 条，结果可追溯率 100%，高风险自动提交 0 条。')}
+function draft(b){let a=assigned(b);return '## '+b.n+' · '+b.h+' 人 / '+fmt(sum(a,'y'))+' FTE\n\n'+a.map(t=>'- '+(t.m?'负责':'监督')+t.n+'（'+fmt(t.y)+' FTE）').join('\n')+'\n\n现有技能：'+skills(a).join('、')+'\n\n转型路径：'+(gap(b).map(k=>k+' 跟岗练习并由导师验收').join('；')||'复盘实际案例')+'\n'}
+function jd(i){preview('岗位说明书与学习路径',draft(S.boards[i]))}
+function blueprint(){download('重组蓝图.md','# 组织重组蓝图\n\n推进 '+S.p+'% · 监督 '+(S.loss?15:0)+'% · 合规锁 '+(S.lock?'开':'关')+' · 释放 '+fmt(R)+' FTE · 保留 '+fmt(H-R)+' FTE · 待分配 '+fmt(sum(T.filter(t=>!t.a),'y'))+' FTE\n\n|职能|原始|保留|\n|---|---:|---:|\n'+uniq(T.map(t=>t.r.f)).map(f=>{let a=T.filter(t=>t.r.f===f);return '|'+names[f]+'|'+fmt(sum(a,'q'))+'|'+fmt(sum(a,'y'))+'|'}).join('\n')+'\n\n## 推荐共建\n'+G.filter(g=>g.star).map(g=>'- '+agent(g)+' · '+fmt(g.x)).join('\n')+'\n\n'+S.boards.map(draft).join('\n')+'\n## 风险锁\n'+T.filter(t=>t.l).map(t=>'- '+t.n+' · '+modes[t.m]).join('\n'))}
+render()
+
+</script></html>

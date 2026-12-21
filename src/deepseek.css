@@ -1,0 +1,64 @@
+/* DeepSeek import, scoped to a single dialog */
+#env.dsLink,.dsLink{color:#93e4db;border:1px solid #345653;background:#102427}
+#env.dsLink{font-size:13px;padding:6px 12px}
+dialog:has(#dsPanel){width:772px;padding:20px 26px;color:#e6efef;scrollbar-width:thin;scrollbar-color:#425c5b transparent}
+dialog:has(#dsPanel) #box>.row:first-child{margin:0 0 14px;justify-content:space-between}
+dialog:has(#dsPanel) button{margin:0}
+#dsPanel :is(button,input,textarea,select):disabled{opacity:.52;cursor:default}
+#dsPanel p{margin:10px 0}
+#dsPanel label{margin:8px 0}
+#dsPanel input:not([type=checkbox]),#dsPanel select{display:block;width:100%;margin:4px 0 0;min-width:0}
+#dsPanel input[type=checkbox]{margin:0 5px 0 0;vertical-align:-1px}
+#dsPanel textarea{display:block;height:122px;resize:vertical;margin:4px 0 6px;padding:10px 12px;line-height:1.65}
+#dsPanel a,#dsPanel summary{color:#84d8c5;font-size:13px;text-underline-offset:4px}
+#dsPanel :is(.dsMeta,.dsPaste) .ghost{color:#87d9c9;font-size:13px;padding:3px 5px}
+#dsPanel .row{margin:10px 0}
+.dsSteps,.dsLocal,.dsConnect{display:grid;gap:12px;align-items:end}
+.dsSteps{grid-template-columns:repeat(3,1fr);margin-bottom:16px;gap:6px}
+.dsSteps b{padding:0 0 8px;border-bottom:3px solid #293b40;color:#90a3a9;font-size:13px;font-weight:500}
+.dsSteps .now{color:var(--green);border-color:var(--green)}
+.dsSteps .done{color:#83d3be;border-color:#477665}
+#dsPanel #drop{background:#122423;padding:17px;cursor:pointer;border-color:#437870}
+#dsPanel #drop small{display:block;margin:2px 0 8px}
+#dsPanel #files{background:transparent;border:0;padding:0;color:#acc5c3;font-size:13px}
+#dsPanel #files::file-selector-button{background:#29403f;color:#d3e9e4;border:0;padding:7px 14px;margin-right:12px;border-radius:6px;cursor:pointer}
+#dsPanel .dsPaste{margin:8px 0 0}
+#dsPanel .dsFoot{padding-top:14px;border-top:1px solid #2e4044;margin:14px 0 6px}
+.dsHint,.dsConsent{font-size:13px;color:#bad0d1}
+.dsLocal{grid-template-columns:minmax(0,1fr) 100px 110px}
+.dsLocal label:last-child{align-self:center}
+.dsConnect{grid-template-columns:1fr 1.24fr auto;gap:10px}
+.dsConnect button{margin-bottom:8px!important}
+.dsConnect label,.dsLocal label,.dsItem label{font-size:13px}
+.dsConnect :is(input,select),.dsConnect button{height:38px}
+.dsMeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+#dsStatus:not(:empty){font-size:13px;color:#8adecb;padding:5px 0}
+.dsItem,.dsResult,.dsFix{background:#0c1518;border-radius:10px;border:1px solid #2e4146;margin:8px 0;padding:12px 16px}
+.dsItem[open]{padding-bottom:6px}
+#dsDocs .dsItem>summary{font-size:15px;color:#d8e6e6;font-weight:bold}
+.dsItem>summary small{font-weight:400}
+.dsItem>summary .dsIncluded{float:right;color:#8cdec8}
+.dsItem>summary .dsExcluded{float:right;color:#fac68a}
+.dsWorking{padding:20px 0}
+#dsProgress{width:100%;height:12px;accent-color:#a7e576;margin:10px 0;display:block}
+#dsPanel .dsResult>.row,#dsPanel .dsResult label{margin:0}
+.dsResult details,.dsFix details{margin-top:7px}
+.dsTask{border-top:1px solid var(--line);padding:6px 0 14px;font-size:13px}
+.dsTask b{font-size:15px}
+.dsTask blockquote{padding:8px 12px;color:#c4e4dd;border-left:2px solid #59b79c;background:#122322;margin:8px 0}
+.dsTask .dsCheck{margin-top:6px;color:#b8c8c9}
+.dsRisk{color:#fdc784}
+.dsFix>small{display:block;margin-top:5px}
+@media(max-width:650px){
+ dialog:has(#dsPanel){padding:12px 14px}
+ #dsPanel .dsSteps b{font-size:11px}
+ .dsLocal,.dsConnect{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .dsLocal label:first-child,.dsConnect label:first-child{grid-column:1/-1}
+ #dsPanel .dsConnect label,#dsPanel .dsLocal label{margin:3px 0}
+ #dsPanel .dsConnect button{margin-bottom:3px!important}
+ .dsItem,.dsResult,.dsFix{padding:10px}
+ #dsPanel .dsFoot button{flex:1 1 100%}
+ #dsPanel .dsFoot{flex-direction:column-reverse;align-items:stretch}
+ #dsPanel .dsFoot span{display:none}
+}
+

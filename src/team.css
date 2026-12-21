@@ -1,0 +1,21 @@
+.tm-host,.tm-host section,.tm-box{min-width:0;overflow-wrap:anywhere}
+.tm-host section+section{margin-top:14px}
+.tm-box{max-width:660px;margin:18px auto;padding:24px}
+.tm-box label{display:block;margin:10px 0}
+.tm-box input{display:block;width:100%;margin-top:4px}
+.tm-host section.tm-lesson{border-color:#38665f}
+.tm-selected{border-top:1px solid #314341;padding-top:12px}
+.tm-scroll{max-width:100%;overflow:auto;margin:14px 0}
+.tm-scroll table{width:100%;border-collapse:collapse;white-space:nowrap}
+.tm-scroll td,.tm-scroll th{text-align:left;padding:10px 8px;border-bottom:1px solid #263738}
+.tm-scroll td:first-child{white-space:normal;min-width:78px;max-width:260px}
+.tm-scroll th{color:#a6bdbb;font-size:12px;background:#152126}
+.tm-scroll button{margin:1px 4px 1px 0;padding:5px 9px;font-size:12px}
+#tmQR{margin:14px 0}
+#tmQR svg{max-width:100%}
+.tm-projection .tm-panes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr))}
+.tm-panes section+section{margin:0}
+.tm-panes section{background:#162429;border-color:#304950}
+.tm-panes progress{display:block;width:100%;accent-color:#64dfbe;margin:8px 0 14px}
+.tm-panes strong{font-size:28px;color:#b7f279}
+.tm-panes b,.tm-projection [data-tm-end]{font-size:18px}

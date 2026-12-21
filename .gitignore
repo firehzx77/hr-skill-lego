@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env*
+*.lego.json
+*.db*
+*.sqlite*
+tests/*.png
+tests/finance_qa/
+manual/pg*.png
+dist/*.zip
+!dist/*V2.2*.zip

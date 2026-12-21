@@ -1,0 +1,122 @@
+《技能乐高 · 组织人机分工沙盘（HR 批量 JD 版）》项目研发规格书 v1.01. 项目立项卡与边界定义1.1 基本信息产品名称：技能乐高 · 组织人机分工沙盘（Skill Lego Org Sandbox）主交付产物：技能乐高_离线版.html（单文件自包含、零外部 CDN 依赖、Windows/Mac 主流浏览器双击即开；可附带同源 技能乐高_AI增强版.html 供用户自填 API Key 使用）辅助工程目录：src/（模块化开发源码）+ scripts/build_singlefile.py（将 HTML/CSS/JS 内联打包为单文件的无依赖构建脚本）+ tests/verify_spec.py（数学与交互冒烟测试脚本）业务定位与教学锚点：直接服务《从用 AI 到建 AI · HR 管理者的智能体实战日》1 天（6 小时净课时、30–50 人分组共创）课程，将「到 2030 年 39% 核心技能改变」「替代的是任务而非岗位」以及「FDE（前线部署工程师）角色落地」转化为可拖拽推演的课堂诊断与高管汇报工具，并直接衔接「定场景 → 写规格 → 选平台 → 搭助手 → 验收」五步法。   目标用户：HRD / HR 总监、HRBP、OD 与组织发展负责人、企业大学与培训负责人、课程讲师及参训小组。   1.2 双运行模式策略模式 A · 纯离线本地模式（默认交付，connect-src 'none'）：完全断开网络也可运行；支持加载内置标杆演示包、拖入真实批量 JD 文件并通过纯前端确定性规则引擎实时拆解为任务积木，确保企业内部岗位数据零上传。   模式 B · BYOK 在线 AI 增强模式（独立开关 / 独立构建产物）：用户主动在设置弹窗填写兼容 OpenAI Chat Completions 规范的 Base URL、模型名与 API Key 后，启用 LLM 并发拆解并自动回填更精准的技能标签与聚类标签；API Key 默认仅存内存，若用户勾选“记住配置”才写入 localStorage；任何单条请求失败或断网均无感回退至模式 A 规则引擎。1.3 明确不做清单（Non-Goals，防止多智能体过度开发）不做后端数据库与用户登录系统：全部工程状态驻留前端内存与 localStorage（支持手动导入/导出 .lego.json 快照备份）。不做重型第三方图表/物理引擎 CDN 引入：严禁通过 <script src="https://..."> 引入 D3、ECharts、Matter.js 或 SheetJS CDN；全部积木动画用原生 CSS Transform/FLIP 过渡实现，桑基流向图用原生 <svg> 三次贝塞尔路径绘制，.docx / .xlsx 用浏览器原生 DataView + DecompressionStream('deflate-raw') 解析。不做个人级绩效/裁员打分：界面文案统一使用「任务接管」「工时释放（FTE）」「岗位重设计」「转型技能缺口」，禁止出现“裁员建议名单”“淘汰员工”等表述。2. ORCA 多智能体战队分工与执行流水线按工程职责将研发任务切分为 6 个正交智能体角色，所有 Agent 共享第 4 节冻结的 AppState 数据契约，禁止私自修改字段命名。角色代号核心职责专属产出模块阶段依赖Agent-01 · Architect（总控架构师）冻结目录结构、状态树接口、全局事件总线、单文件打包脚本与 CSP 安全头src/core/state.js、src/core/math.js、scripts/build_singlefile.pyPhase 0 先行冻结Agent-02 · UI-Shell（视觉与交互壳）1:1 复刻《微表情观察室》暗青黑主题、双栏驾驶舱骨架、欢迎页 Intake、Dialog 弹窗、全屏拖放层与响应式布局   src/styles/theme.css、src/ui/shell.js、src/ui/modals.js依赖 Phase 0Agent-03 · Parser-AI（解析与拆解引擎）多格式纯前端读取（CSV/TXT/MD/DOCX/XLSX）、编码自适应、轨道 A 离线规则拆解器、轨道 B BYOK LLM 并发队列src/engine/file_parser.js、src/engine/rule_decomposer.js、src/engine/llm_client.js依赖 Phase 0Agent-04 · Canvas-Viz（四大视图与导出）积木墙物理下落/飞出动画、磁吸聚类视图、乐高重组拖放台、原生 SVG 桑基图、PNG/SVG/JSON/MD 导出器src/views/brick_wall.js、src/views/cluster_view.js、src/views/workbench.js、src/views/sankey_view.js、src/engine/exporter.js依赖 Phase 0、Agent-02 CSS TokenAgent-05 · Data-Prompt（数据与提示词）写入内置「华耀智造集团 HR 中心」10 岗位 50 块积木数据、3 块未来新角色底板、规则词典、LLM System Promptsrc/data/demo_org.js、src/data/rule_lexicon.js、src/data/prompts.js依赖 Phase 0Agent-06 · QA-Sec（测试与安全审计）核验 math 数学回归断言、XSS 转义审计、CSP 离线合规校验、边界文件压力测试与验收报告tests/verify_spec.py、tests/xss_payloads.csv、docs/qa_report.mdPhase 3 全量回归执行时序与防冲突规则：Phase 0（契约冻结）：仅 Agent-01 运行，输出目录骨架、state.js、math.js 与构建脚本接口。Phase 1（并行开发）：Agent-02 / 03 / 04 / 05 严格在各自文件边界内并行编码，禁止交叉修改对方模块；跨模块通信统一通过 Store.dispatch(actionType, payload) 与 Store.subscribe(listener)。Phase 2（集成打包）：Agent-01 执行 python scripts/build_singlefile.py 生成单文件 技能乐高_离线版.html（若启用 BYOK 增强版，同步产出 技能乐高_AI增强版.html）。Phase 3（验收门禁）：Agent-06 按第 9 节测试矩阵执行全量验证；任一 P0 失败直接打回对应 Agent 修复并重新打包，直至全绿。推荐源码目录树：skill-lego/
+├── src/
+│   ├── index.template.html
+│   ├── styles/theme.css
+│   ├── core/{state.js, math.js}
+│   ├── data/{demo_org.js, rule_lexicon.js, prompts.js}
+│   ├── engine/{file_parser.js, rule_decomposer.js, llm_client.js, exporter.js}
+│   ├── ui/{shell.js, modals.js, dashboard.js}
+│   └── views/{brick_wall.js, cluster_view.js, workbench.js, sankey_view.js}
+├── scripts/build_singlefile.py
+├── tests/{verify_spec.py, xss_payloads.csv}
+└── dist/{技能乐高_离线版.html, 技能乐高_AI增强版.html}
+3. UI/UX 视觉设计系统（1:1 继承《微表情观察室》）3.1 设计令牌（CSS :root 变量原文复用）CSS:root {
+  color-scheme: dark;
+  --bg: #090f12;
+  --surface: #111a1e;
+  --header-bg: #0d1417;
+  --header-line: #213035;
+  --line: #263337;
+  --text: #ecf2ef;
+  --pale: #c4d1d2;
+  --mute: #91a2a5;
+  --lime: #b7f279;        /* 高自动化 / AI_AGENT / 主操作高亮 */
+  --lime-ink: #162316;
+  --lime-hover: #caff98;
+  --mint: #64dfbe;        /* 人机协同 / COPILOT / 图标与强调链接 */
+  --peach: #f4b994;       /* 人类专属 / HUMAN_ONLY / 安全锁提醒 */
+  --tag-bg: #19312e;
+  --tag-ink: #7fd4bd;
+  --btn-add-bg: #223529;
+  --btn-add-line: #3a563b;
+  --btn-sec-bg: #1c282d;
+  --btn-sec-line: #36484e;
+  --danger-bg: #372323;
+  --danger-line: #754640;
+  --danger-ink: #ffaba1;
+  --round: 15px;
+  --gap: clamp(14px, 1.25vw, 22px);
+  --font-sans: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+以上配色、圆角、字体栈与交互控件色阶与《微表情观察室 · HR 面试复核（离线版）》保持像素级统一。   3.2 页面框架与响应式规格主容器：.shell { width: min(93%, 1460px); margin-inline: auto; }，大屏（≥1500px）最大宽度放宽至 1490px；欢迎页 max-width: 1320px。顶部导航栏（height: 76px）：左侧品牌 Logo（内联 SVG Data URI 乐高三阶柱图标，主色 #b7f279、底色 #112524）+ 标题 技能乐高 + 等宽小标签 HR；中间 4 个工作区 Tab（岗位积木墙、同类磁吸、乐高重组台、桑基汇报），激活态底部 3px 荧光绿指示条且设置 aria-current="page"；右侧固定 离线版 · 本地处理 盾牌徽章（启用 AI 增强模式时切换为暖橙色 AI 增强 · 仅发文本）+ 设置 + 使用说明 + 主按钮 导入 JD。欢迎页（body.welcome 状态切换）：采用左右双栏 .intake 圆角卡片（border-radius: 24px），左侧为深青色网格底纹上的动态 SVG 乐高拆解蓝图插画（荧光绿积木缓慢剥离示意，无需位图外链）；右侧为主标题「把岗位拆成任务，重拼未来组织」、虚线拖放区 .dropzone（支持 .csv / .xlsx / .docx / .txt / .md）以及 加载示例：华耀智造集团 HR 中心（10岗 · 24人） 一键体验按钮；底部为三列能力说明条（纯本地处理 · 零数据上传、任务级拆解 · 合规锁保护、一键重组 · 蓝图直出）。全局反馈组件：全屏拖入遮罩 #dropOverlay、解析并发进度浮层 #reading、底部悬浮轻提示 #toasts（2.8 秒自动消退）、语义化原生 <dialog> 弹窗（使用说明、任务详情编辑、BYOK 设置、导出蓝图预览）。响应式断点：严格覆盖 1250px、1060px、920px、760px、620px、390px 六档断点；≤920px 时右侧精算仪表盘折到底部或折叠为抽屉，nav 切换为第二行水平滚动栏，≤760px 时欢迎页卡片转为上下堆叠。   3.3 原子任务积木的四维视觉编码表业务维度视觉属性映射精确实现规则工时权重（fte_ratio）积木高度单柱标准满载区高度 H = 440px（1.0 FTE），某任务积木高度 h = max(26px, Math.round(fte_ratio * H))；柱宽依据该岗 HC 动态缩放（HC=1 为 116px，HC=2 为 132px，HC≥4 为 156px，并标注 ×N HC）当前推演状态色彩与填充纹理已剥离接管（AGENT）：荧光绿实心 #b7f279 + #162316 文字，滑块越过触发线后飞入右侧智能体舱，原位留虚线轮廓槽；人机协同（COPILOT）：薄荷青半透斜纹 repeating-linear-gradient(-45deg, #1b3834 0 6px, #244a43 6px 12px) + #64dfbe 边框，高度按 0.60× 压缩展示人工把关部分；人类专属（HUMAN）：暖橙深底 #382820 + 1.5px solid #f4b994 厚边框业务合规风险锁（risk_lock）右上角锁角标内联 14px SVG 锁形徽章（色值 #f4b994）；锁定时即使 ai_score ≥ fullThreshold 也不飞出原柱，自动降级为 COPILOT 并显示 合规锁 · 需人审；点击积木可打开详情弹窗手动切换锁定状态技能标签（skills）顶部凸点（Studs）每块积木顶边绘制 2～4 个圆角矩形凸起（width: 14px, height: 5px, border-radius: 3px 3px 0 0），悬浮显示具体技能名称；凸点数与 skills.length 一一对应4. 核心数据模型与确定性计算引擎4.1 TypeScript / JSON 数据结构契约TypeScripttype ExecutionMode = 'AGENT' | 'COPILOT' | 'HUMAN';
+type ViewTab = 'wall' | 'cluster' | 'workbench' | 'sankey';
+
+interface TaskBrick {
+  id: string;                 // 全局唯一 ID，如 "t01"
+  role_id: string;            // 所属岗位 ID
+  name: string;               // 简洁动词+对象，建议 ≤ 22 个汉字
+  fte_ratio: number;          // 该岗内工时占比，范围 (0, 1]，同岗总和严格归一为 1.00
+  ai_score: number;           // 0–100 整数，AI 自动化潜力分
+  risk_lock: boolean;         // 合规/高风险锁（默认阻止完全无人接管）
+  skills: string[];           // 2–4 个技能凸点标签
+  cluster_tag: string;        // 跨岗位同类任务聚类标签
+  assigned_baseplate_id?: string | null; // 在视图3中被拖拽拼入的新岗位底板 ID
+  manual_override?: 'LOCK_HUMAN' | 'FORCE_AGENT' | null;
+}
+
+interface RoleColumn {
+  id: string;
+  name: string;
+  hc: number;                 // 编制人数，正整数 ≥ 1
+  hr_function_id: number;     // 对应课纲十大职能 1–10，非 HR 岗位填 0
+  department: string;         // 所属分组或序列
+  source_text?: string;       // 原始 JD 文本（仅存前端内存用于追溯）
+}
+
+interface BaseplateRole {
+  id: string;
+  name: string;
+  target_fte: number;         // 默认 1.00（健康区间 0.80–1.05）
+  target_hc: number;          // 拟配置编制人数
+  recommended_skills: string[];
+  description: string;
+}
+
+interface SimulationParams {
+  penetration: number;        // 滑块 P ∈ [0, 85]，默认 40
+  oversight_loss: number;     // 监督折损系数 L ∈ {0, 0.15}，默认 0（可选保守 15%）
+  unlock_risk_global: boolean;// 全局合规锁开关，默认 false（强制遵守风险锁）
+  mode: 'OFFLINE' | 'BYOK';
+}
+
+interface OrgProject {
+  schema_version: '1.0';
+  project_name: string;
+  updated_at: string;         // ISO 时间戳
+  roles: RoleColumn[];
+  tasks: TaskBrick[];
+  baseplates: BaseplateRole[];
+  params: SimulationParams;
+  audit_log: { ts: string; action: string; detail: string }[];
+}
+4.2 单一真相源计算公式（src/core/math.js）给定滑块 P ∈ [0, 85]、全局解锁开关 U 及监督折损系数 L ∈ {0, 0.15}：双触发线：全自动飞出线：fullT = Math.max(55, 100 - P * 0.5)人机协同线：copT = Math.max(35, 75 - P * 0.5)单块积木状态判定 evaluateTask(task, role, params)：设原始总工时 fte = role.hc * task.fte_ratio。若 P === 0 或 task.manual_override === 'LOCK_HUMAN'：state = 'HUMAN', released = 0, kept = fte, oversight = 0。否则令 effectiveLocked = task.risk_lock && !params.unlock_risk_global && task.manual_override !== 'FORCE_AGENT'。情况 ①（全自动接管飞出）：task.manual_override === 'FORCE_AGENT' 或 (!effectiveLocked && task.ai_score >= fullT) →state = 'AGENT'，oversight = fte * L，released = fte * (1 - L)，kept = oversight。情况 ②（人机协同压缩）：不满足 ①，且满足 task.ai_score >= copT（含因合规锁从 ① 降级的任务）→state = 'COPILOT'，oversight = 0，released = fte * 0.40，kept = fte * 0.60。情况 ③（人类专属保留）：其余情况 →state = 'HUMAN'，oversight = 0，released = 0，kept = fte。全局守恒约束：任意时刻必须严格满足 sum(released) + sum(kept) === sum(role.hc)（浮点误差 < 1e-6，展示保留两位小数）。重组底板饱和度（视图 3）：每个任务可按「保留人工工时 kept」被分配至至多 1 块底板，底板负载率 load = sum(assigned.kept) / (baseplate.target_fte * baseplate.target_hc)；< 0.80 标薄荷青（未满载）、0.80–1.05 标荧光绿（健康满载）、> 1.05 标暖红（过载警示）。4.3 内置演示包基准回归断言值（供 Agent-06 单测硬核验）针对第 7 节的 10 岗位（24 HC / 50 块积木）在 L = 0、unlock_risk_global = false 条件下的精确期望值：滑块 P飞出线 fullT协同线 copT飞出积木数AGENT 释放 (FTE)COPILOT 释放 (FTE)总释放工时 (FTE)剩余人工 (FTE)其中协同把关 (FTE)其中纯人工 (FTE)0%100.075.000.000.000.0024.000.0024.0020%90.065.086.803.6810.4813.525.528.0040%（默认）80.055.01912.002.4414.449.563.665.9060%70.045.02414.001.9615.968.042.945.1080%60.035.02815.501.6817.186.822.524.30附加断言：当 P = 40% 且开启保守监督折损 L = 0.15 时，总释放工时必须严格为 12.64 FTE（12.00 × 0.85 + 2.44），剩余人工 11.36 FTE（含 1.80 FTE 抽审监控工时）。5. 四大核心视图与交互细节规格5.1 视图一：宏观「岗位积木墙」与重力塌缩（wall）顶部推演控制条：AI 渗透率滑块（0%–85%，步长 5%，默认 40%），右侧同步显示 接管线 ≥ 80 · 协同线 ≥ 55 实时标签。快捷情景胶囊按钮：现状基线 (0%) / 保守试点 (20%) / 稳健推行 (40%) / 进阶重构 (60%)。切换芯片：监督折损 15%（默认关）、合规锁保护（默认开）。筛选器：按 十大职能 / 部门 / 仅看有锁任务 过滤，以及主动作按钮 ⚡ 一键磁吸聚类（平滑跳转至视图二并播放重排过渡）。主画布（横向可滚动 Flex 泳道 + 右侧停靠舱）：左侧岗位柱墙：按 hr_function_id 顺序排列。每柱底部锚定，上方标注岗名、HC 徽章与该柱当前「释放 %」小 pill。物理脱离与重力塌缩动效：拖动滑块时，刚跨过 fullT 的无锁积木播放 translateX(40px) scale(0.85) opacity(0)（耗时 280ms）飞向右侧接收舱；原位留下淡青虚线槽，其上方剩余的 COPILOT 与 HUMAN 积木利用 transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 向下压实，柱子上半部分虚线空白直观标出该岗位释放的 Δ FTE 数值。右侧「智能体接收舱 + 实时精算仪表盘」：上半区用堆叠小胶囊展示被剥离的任务组数量及按 cluster_tag 汇总的前 5 个高频自动化池；下半区固定呈现 4 个等宽数字大卡片（总编制 HC、已释放 FTE、保留人力 FTE、建议优先共建 Agent 数）及底部 导出工作台蓝图 按钮。积木点击编辑弹窗：点击任意积木打开 <dialog>，可即时修改 任务名称、FTE 占比（保存时提供“同岗自动配平至 1.00”按钮）、ai_score 滑块、risk_lock 开关、skills 标签增删及 人工强锁 / 强推 AI 覆写开关；每次修改记入 audit_log 并支持顶部 撤销 (Ctrl+Z)。5.2 视图二：跨岗位「同类磁吸聚类」（cluster）视觉机制：点击切换 Tab 后，将全部 50 块积木打散，按 cluster_tag 重排为纵向卡片网格（按总释放潜力 sum(released) 从高到低降序排列）。每张集群卡片内容：顶部标题（如 档案台账与流程预检）+ 覆盖角标（跨 5 岗 · 7 项任务）。大字核心指标：左侧 原始总量 3.80 FTE，右侧荧光绿 P=40% 可剥离 3.30 FTE（含协同省下部分）。推荐智能体胶囊：凡满足 覆盖 ≥ 2 岗且累计可释放 ≥ 0.80 FTE 或 单集群可释放 ≥ 1.50 FTE 的集群，顶部自动点亮荧光绿角标 ★ 推荐共建共享 Agent，并映射一条具体可落地的 Agent 名称（如“全流程人事预检与催办智能体”“全场景访谈纪要萃取助手”）。卡片内部展示吸附到该组的所有积木条（标注来源岗位缩写），点击任意积木条可跳回详情编辑；点击 生成该 Agent 规格书 按钮直接弹窗输出可直接用于课纲第四部分「写规格」环节的结构化 Markdown 卡片（含触发输入、工具调用、人工复核节点、验收指标）。   5.3 视图三：新岗位「乐高重组工作台」（workbench）左右分栏 / 上下分区：上方「待重组积木托盘」：自动汇聚当前 P 值下所有 kept > 0 且尚未分配至任何底板的残存人类任务（按 COPILOT 与 HUMAN 分组，显示精确剩余工时如 0.40 FTE 与凸点技能）。提供按钮 ✨ 一键智能预拼装（按技能重合度把未分配积木自动吸附到匹配度最高的底板）与 全部清空回托盘。下方「新角色底板区」：默认预置 3 块未来标杆底板（见第 7.2 节），同时提供 + 新建空白底板 卡片；每块底板支持：原生 HTML5 Drag & Drop（兼顾 Pointer Events 触屏/平板兜底 + 点击积木上的快捷 移入底板 下拉按钮，解决无鼠标场景可用性）。底部 工时饱和度仪表条（0%–120%，标注 当前负载 0.90 / 1.00 FTE 及三色健康态）。实时汇聚并去重该底板上所有积木的 顶部技能凸点，与 recommended_skills 比对标出 已具备技能（绿） 和 需补齐转型技能（暖橙）。点击底板 生成新版 JD 按钮，弹出结构化 《重设计岗位说明书 & 转型学习路径草案》，支持一键复制或下载 .md。5.4 视图四：桑基流向对比与汇报导出（sankey）纯原生 <svg> 三列桑基图：左列（As-Is 现有编制）：按十大职能聚合，节点高度严格等于该职能 HC，总高代表 24.00 FTE。中列（AI 分工分流）：固定三节点——AI 智能体独立接管（#b7f279）、人机协同提效释放（#64dfbe）、人类高阶保留（含把关与监控）（#f4b994）。右列（To-Be 目标组织形态）：上方为智能体承接汇总节点（按推荐共建 Agent 集群展开，标注“数字员工池”）；下方为已配置的「新角色底板」+ 待重组零散余量（确保总高严格等于左列 24.00 FTE）。悬浮任意贝塞尔流带时高亮对应路径，其余路径透明度降至 0.18，气泡提示精确 FTE 与占比百分比。导出工具栏（全部纯本地 Blob 下载）：导出 SVG 汇报图（直接序列化桑基图 SVG）导出 PNG 高清图（将 SVG 绘制到 2× 分辨率离屏 <canvas> 后导出 PNG）导出重组蓝图 (.md)（含推演参数、十大职能前后对比表、推荐 Agent 清单、新岗位 JD 草案、风险锁清单）导出工程明细 (.csv)（带 UTF-8 BOM \uFEFF，保证 Windows Excel 双击打开中文不乱码）保存 / 恢复快照 (.lego.json)（完整 OrgProject 序列化，供课堂下次复盘继续编辑）6. 批量 JD 解析与「积木铸造」双轨引擎6.1 支持输入与容错规范输入方式：拖拽/选择批量文件（单次上限 50 份、单文件 ≤ 5 MB）+ 粘贴多份 JD 文本 弹窗（支持用 === 或 --- 分隔多岗）。格式解析矩阵：.csv：先用 new TextDecoder('utf-8', { fatal: true }) 解码，抛错自动回退 new TextDecoder('gb18030')；手写 RFC 4180 状态机解析（正确处理单元格内引号与换行符）。.txt / .md：同上编码自适应；按文件名为默认 role_name，若正文含 岗位名称： / 职位： 则优先提取；若含 HC： / 编制： / 招聘人数： 提取正整数，否则默认 1。.docx：纯前端读取 ZIP Central Directory，使用 new DecompressionStream('deflate-raw') 解压 word/document.xml，通过 DOMParser 提取所有 <w:p> 段落文本拼接。.xlsx：同样用原生 ZIP 解压读取 xl/sharedStrings.xml 与 xl/worksheets/sheet1.xml（遇到加密文件或旧版 .xls / .doc 时弹出清晰 Toast 提示“请另存为 .xlsx/.docx/.csv 后拖入”，不白屏报错）。表格列名别名自动匹配：role_name ← 岗位名称 | 职位名称 | 岗位 | 职位 | Role | Title | Positionhc ← 编制 | 人数 | HC | 编制人数 | 招聘人数 | Headcountdepartment ← 部门 | 所属部门 | 序列 | 中心 | Department | Teamhr_function_id ← 职能 | HR职能 | 模块 | Functiondescription ← 岗位职责 | 工作内容 | 职责描述 | JD | Responsibilities | Description6.2 轨道 A：纯离线确定性规则拆解器（无网兜底）当处于纯离线模式或 LLM 调用失败时，执行以下步骤将任意中文 JD 文本稳定转化为 3～8 块积木：分句清洗：按换行符、编号（1.、一、、(1)、•、·、；）切分出职责条目，过滤长度 < 6 字的标题行与“完成领导交办其他工作”等空泛句（若有效条数 > 8，合并尾部短句至 ≤ 8 条；若 < 3 条，按逗号二次切分）。关键词打分与风险锁识别（内置 rule_lexicon.js 词典）：基准分 base = 50。高自动化词（命中 +10～+15，上限 95）：汇总|统计|报表|台账|录入|核验|初筛|约面|日程|提醒|督办|催办|答疑|咨询|证明|派发|清洗|归类|纪要|摘要|监测|考勤|档案|报名|签到|问卷|标签|预检|续签|开具人机协同词（锁定或牵引至 55–76）：撰写|编写|起草|脚本|大纲|方案|测算|对标|模拟|分析|建模|假设|梳理|设计|调研|盘点|报告|计划|优化人类专属词（命中 -20～-30，下限 12）：谈判|博弈|裁决|仲裁|挽留|安抚|促动|共创|决策|拍板|辅导|带教|深谈|申诉|冲突|高层|变革|买单|信任|沟通协调合规风险锁词（命中即 risk_lock = true）：薪资|薪酬核算|发薪|个税|社保|公积金|劳动争议|仲裁|违纪|裁员|解除|PIP|申诉|敏感|谈薪|Offer|高管|合规|审计|法律工时配平：若原句含显性百分比（如 30%）优先采用；否则按句子信息权重（含“核心/主导/主要”取 1.25，普通取 1.0，含“协助/兼任”取 0.7）归一化至总和严格 1.00，每块保留两位小数，误差补差写入权重最大的一项。聚类标签与凸点提取：依据上述词典映射到 13 个标准 cluster_tag（兜底为 综合运营支持），同时提取 2～3 个对应 skills 凸点。6.3 轨道 B：LLM 结构化拆解系统提示词全文（src/data/prompts.js）用于 BYOK 模式并发池（maxConcurrency = 4、超时 25s、失败自动重试 1 次，仍失败回退轨道 A）：Plaintext你是资深组织发展专家与前线部署工程师（FDE）。你的任务是将输入的单份岗位说明书（JD）拆解为细粒度的“原子任务积木”，用于组织人机分工沙盘推演。
+
+【严格输出要求】
+1. 仅输出合法 JSON 对象，严禁包含 Markdown 代码块围栏、解释文字或前后缀。
+2. 输出结构必须严格符合：
+{
+  "role_name": "岗位名称",
+  "hr_function_id": 0,
+  "tasks": [
+    {
+      "name": "简洁动词+业务对象（≤20字）",
+      "fte_ratio": 0.25,
+      "ai_score": 88,
+      "risk_lock": false,
+      "skills": ["技能1", "技能2"],
+      "cluster_tag": "必须从标准聚类枚举中选择"
+    }
+  ]
+}
+3. 任务数量控制在 4～7 块；同岗所有 task.fte_ratio 必须大于 0 且总和严格等于 1.00（精确到两位小数）。
+4. hr_function_id 映射：1规划与组织设计 2招聘选拔 3入转调离 4学习发展 5人才盘点与内部流动 6绩效管理 7薪酬福利激励 8HR共享服务 9员工关系体验 10人力分析与组织诊断 0其他业务岗位。
+5. ai_score 打分标尺（0–100）：
+   - 80–95：规则清晰、可数字化输入输出的重复任务（如初筛、台账清洗、高频答疑、纪要摘要）；
+   - 50–79：需人类把关但 AI 可大幅起草/分析的协同任务（如JD编写、方案测算、调研洞察）；
+   - 10–49：高度依赖信任建立、情绪感知、权责担责或高层博弈的人类专属任务。
+6. risk_lock 判定：涉及发薪/个税/社保、劳动争议/仲裁/PIP解除、高管任免谈薪、敏感合规裁决的任务必须设为 true。
+7. cluster_tag 标准枚举（严格匹配其一）：
+   数据报表与台账清洗 | 档案台账与流程预检 | 政策解答与核算 | 会议纪要与信息萃取 | 简历筛选与面试初排 | 文档起草与标准化 | 调研分析与洞察 | 培训设计与陪练 | 人才深度评估 | 风险合规与争议处置 | 员工关怀与融入 | 高阶沟通与谈判 | 高阶业务共创 | 综合运营支持
+7. 内置离线完整演示数据包（src/data/demo_org.js）7.1 主示范组织：华耀智造集团 HR 中心（10 岗位 · 24 HC · 50 块积木）完整覆盖课纲全部十大 HR 职能，每个岗位 fte_ratio 之和严格等于 1.00：   岗 ID岗位名称职能HC任务 ID原子任务名称FTE占比AI分锁技能凸点（skills）标准聚类标签r01OD 与组织规划经理12t01编制台账维护与月度人力报表核对0.2088否数据核对, 表格建模数据报表与台账清洗r01OD 与组织规划经理12t02岗位说明书编写与格式修订0.2076否结构化写作, 职责界定文档起草与标准化r01OD 与组织规划经理12t03行业标杆组织结构对标与技能盘点0.2062否组织对标, 技能图谱调研分析与洞察r01OD 与组织规划经理12t04跨部门组织诊断访谈与变革共创0.2524是变革引导, 深度访谈高阶业务共创r01OD 与组织规划经理12t05高管层编制预算博弈与汇报拍板0.1515是战略沟通, 权衡决策高阶业务共创r02高级招聘专员24t06多渠道简历初筛与关键词匹配0.3092否简历解读, 岗位匹配简历筛选与面试初排r02高级招聘专员24t07约面协调、日程提醒与候选人答疑0.2090否流程协调, 政策答疑简历筛选与面试初排r02高级招聘专员24t08结构化面试纪要整理与面评初稿0.1584否信息萃取, 结构归纳会议纪要与信息萃取r02高级招聘专员24t09关键岗位深度访谈与背景事实追问0.2035是事实核验, 深度追问人才深度评估r02高级招聘专员24t10候选人谈薪博弈与 Offer 关系维护0.1522是谈判博弈, 关系经营高阶沟通与谈判r03入转调离体验专员32t11入职材料核验与档案系统录入0.3093否材料审核, 系统录入档案台账与流程预检r03入转调离体验专员32t12跨部门工位/账号/设备待办催办0.2589否流程跟进, 跨组协同档案台账与流程预检r03入转调离体验专员32t13异动与离职清单生成及交接提醒0.1582否流程编排, 清单核对档案台账与流程预检r03入转调离体验专员32t14新员工30天融入回访与体验优化0.1548否体验设计, 主动关怀员工关怀与融入r03入转调离体验专员32t15关键人员离职挽留与敏感原因深谈0.1518是同理沟通, 挽留谈判高阶沟通与谈判r04学习与发展主管42t16培训报名签到、学时统计与课后问卷汇总0.2590否数据汇总, 运营执行数据报表与台账清洗r04学习与发展主管42t17通用微课脚本与培训讲义初稿编写0.2574否内容开发, 教学脚本文档起草与标准化r04学习与发展主管42t18业务岗位实战模拟案例与剧本共创0.2058否案例设计, 业务理解培训设计与陪练r04学习与发展主管42t19线下工作坊促动引导与高阶复盘带教0.2020否现场促动, 辅导反馈培训设计与陪练r04学习与发展主管42t20培训项目年度 ROI 复盘与高层对齐0.1045否效果评估, 价值呈现调研分析与洞察r05人才发展与盘点专员52t21人才盘点表格收集、九宫格数据清洗汇总0.3088否数据清洗, 表格汇总数据报表与台账清洗r05人才发展与盘点专员52t22员工技能标签归档与内部项目初匹配0.2078否技能图谱, 供需匹配调研分析与洞察r05人才发展与盘点专员52t23盘点报告与个人 IDP 计划初稿生成0.2072否报告撰写, 发展规划文档起草与标准化r05人才发展与盘点专员52t24盘点校准会引导与偏差质询挑战0.2025是评估校准, 客观质询人才深度评估r05人才发展与盘点专员52t25核心继任者职业辅导与保留对话0.1016是职业辅导, 信任建立高阶沟通与谈判r06绩效管理专员62t26KPI/OKR 指标收集督办与进度提醒0.2589否周期督办, 规则校验档案台账与流程预检r06绩效管理专员62t27过程绩效事例归集与周/月报纪要摘要0.2585否事例归集, 文本摘要会议纪要与信息萃取r06绩效管理专员62t28考核分布统计与异常评分监测预警0.1583否分布统计, 异常监测数据报表与台账清洗r06绩效管理专员62t29协助业务主管撰写建设性绩效反馈提纲0.1560否反馈提纲, 教练辅助文档起草与标准化r06绩效管理专员62t30低绩效改进面谈与申诉争议现场裁决0.2014是冲突化解, 合规裁决风险合规与争议处置r07薪酬福利专员72t31考勤异常校验、薪资基础表核算与对账0.3591是薪资核算, 异常校验政策解答与核算r07薪酬福利专员72t32社保公积金增减员与个税申报预检0.2587是申报预检, 政策执行档案台账与流程预检r07薪酬福利专员72t33调薪方案多情景模拟与成本敏感度测算0.1570否成本测算, 情景模拟调研分析与洞察r07薪酬福利专员72t34薪酬公平性诊断与异常差距复核0.1555是公平诊断, 异常复核调研分析与洞察r07薪酬福利专员72t35福利采购谈判与关键人才留任激励设计0.1024是激励设计, 商务谈判高阶业务共创r08HR 共享服务专员 (SSC)84t36制度政策、请假报销与证明开具高频答疑0.4095否政策解读, 高频答疑政策解答与核算r08HR 共享服务专员 (SSC)84t37证明文件生成、合同续签预警与工单派发0.2592否工单编排, 时限预警档案台账与流程预检r08HR 共享服务专员 (SSC)84t38工单分类统计与服务 SLA 时效报表0.1589否报表统计, SLA监测数据报表与台账清洗r08HR 共享服务专员 (SSC)84t39复杂跨区域特殊政策核查与规则梳理0.1062否跨区政策, 规则梳理政策解答与核算r08HR 共享服务专员 (SSC)84t40高情绪员工投诉升级安抚与兜底处理0.1020是情绪安抚, 升级兜底员工关怀与融入r09员工关系专员 (ER)92t41员工诉求工单初分类与访谈纪要摘要0.2585否意图分类, 纪要摘要会议纪要与信息萃取r09员工关系专员 (ER)92t42合同到期、试用期与法定时限主动预警0.2090否风险预警, 期限跟踪档案台账与流程预检r09员工关系专员 (ER)92t43违纪及争议事件材料梳理与证据清单核对0.2068是证据梳理, 合规核验风险合规与争议处置r09员工关系专员 (ER)92t44团队氛围走访与匿名情绪调研洞察0.1548否氛围诊断, 员工洞察员工关怀与融入r09员工关系专员 (ER)92t45劳动争议协商谈判与仲裁庭审应对0.2012是争议谈判, 法律应对风险合规与争议处置r10人力分析专员102t46跨系统人事数据提取、清洗与常规看板更新0.3591否数据清洗, 看板维护数据报表与台账清洗r10人力分析专员102t47员工敬业度调查文本情感归类与词云统计0.2087否文本分析, 情感归类会议纪要与信息萃取r10人力分析专员102t48关联业务经营数据生成待验证诊断假设0.2066否假设生成, 业务归因调研分析与洞察r10人力分析专员102t49组织风险建模与核心预测分析报告撰写0.1558否预测建模, 决策报告调研分析与洞察r10人力分析专员102t50面向业务一号位的诊断复盘与决策参谋0.1022是决策参谋, 高层沟通高阶业务共创7.2 预置 3 块未来新角色底板参数（baseplates）bp01 · HR 前线部署工程师（FDE）：target_hc: 2, target_fte: 1.00, 推荐技能 ['流程编排', '技能图谱', '假设生成', '预测建模', 'AI提示词与规格']，定位：懂业务、会 AI、能交付，负责将聚类出的高频任务持续产品化为内部智能体。bp02 · 员工体验与组织发展设计师：target_hc: 3, target_fte: 1.00, 推荐技能 ['体验设计', '主动关怀', '情绪安抚', '现场促动', '变革引导', '辅导反馈']，定位：整合入转调离、学习促动与员工关怀，专攻关键身份转换体验与组织软着陆。bp03 · 人才决策与风险治理伙伴（战略 HRBP）：target_hc: 4, target_fte: 1.00, 推荐技能 ['事实核验', '深度追问', '评估校准', '战略沟通', '合规裁决', '争议谈判', '公平诊断']，定位：聚焦高价值关键人才评估、校准质询、高阶谈判与用工合规兜底。7.3 推荐共建共享 Agent 映射表（供视图二使用）档案台账与流程预检（总量 3.80 FTE，P=40% 剥离 3.30 FTE）→ 入转调离与风控自动预检 Agent数据报表与台账清洗（总量 3.10 FTE，P=40% 剥离 3.10 FTE）→ HR 多源数据清洗与经营看板 Agent政策解答与核算（总量 2.70 FTE，P=40% 剥离 1.60 FTE，含薪资锁保护）→ 全场景 AskHR 制度办结与预核算 Agent简历筛选与面试初排（总量 2.00 FTE，P=40% 剥离 2.00 FTE）→ 全自动简历初筛与约面协调 Agent会议纪要与信息萃取（总量 2.00 FTE，P=40% 剥离 2.00 FTE）→ 全场景访谈纪要与事例萃取 Agent8. 安全合规与 CSP 策略纯离线版 CSP <meta> 原文（直接复用《微表情观察室》）：HTML<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+在此策略下，浏览器内核级阻断一切外发网络请求。   AI 增强版 CSP 差异：仅将 connect-src 'none' 放宽为 connect-src https:，并在点击「开始 AI 拆解」前强制弹出一次明文确认：“即将仅发送脱敏后的岗位职责文本至你填写的接口域名，不会上传附件原文件”。严格 XSS 防御：所有来自 .csv / .docx / .txt / 粘贴 / JSON 快照 的文本及 LLM 返回字段在渲染时强制通过 escHtml() 或 node.textContent 写入；导出 SVG 时同样执行 XML 实体转义；严禁使用 eval()、new Function() 或无转义 innerHTML。性能防护：单次导入超过 500 块积木时自动关闭 CSS 复杂位移重绘动画，切换为轻量瞬时重排并弹 Toast 提示；拖拽滑块绑定 requestAnimationFrame 节流。9. QA 验收测试矩阵（Phase 3 门禁标准）编号级别测试场景验收通过标准QA-01P0数学回归校验加载内置示范包后，分别切换 P=0/20/40/60/80，仪表盘数值与第 4.3 节表格完全一致（误差 ≤ 0.01 FTE），总和恒等于 24.00 FTE。QA-02P0合规锁保护测试在 P=40% 且全局合规锁开启时，t31 考勤异常校验、薪资基础表核算与对账（91 分）必须留在原柱显示锁角标并按协同 0.40 折算，不得飞入右舱。QA-03P0保守监督折损测试在 P=40% 开启 监督折损 15% 后，总释放工时必须由 14.44 变为 12.64 FTE，剩余人工变为 11.36 FTE。QA-04P0零联网纯离线审计断网状态下双击打开 dist/技能乐高_离线版.html，浏览器 DevTools Network 与 Console 均无外部请求与未捕获报错。QA-05P0XSS 注入安全测试导入含 <img src=x onerror=alert(1)>、"><script>alert(1)</script> 的恶意 CSV/TXT JD，页面仅按纯文本安全显示，绝不触发弹窗或执行脚本。QA-06P0多格式与中文编码测试分别拖入 UTF-8 CSV、GBK CSV、多段 TXT、Markdown、标准 .docx 文件，均能准确提取岗名并按规则引擎拆解出合法 fte_ratio 总和 = 1.00 的积木。QA-07P0桑基守恒测试在视图四切换任意 P 值并拖放部分积木到底板后，左列总高、中列总高、右列总高三者严格相等，悬浮任意流带数值无 NaN。QA-08P1拖拽与触屏双路径测试在视图三使用鼠标拖拽以及“移入底板”快捷下拉均可将托盘积木移入新底板，底板饱和度进度条与缺口技能列表实时刷新。QA-09P1编辑配平与撤销测试修改任一积木工时并点“自动配平”，同岗工时恢复 1.00；连续按 Ctrl+Z 可完整回滚状态。QA-10P1快照导出与回导一致性执行导出 .lego.json 后清空工作台再导回，所有岗位、任务覆写、底板分配、P 值与审计日志 100% 还原。QA-11P1导出文件可用性导出的 .csv 用 Windows Excel 打开中文无乱码；.png 高清图清晰完整无文字裁切；.md 蓝图含完整参数、集群与新 JD 草案。QA-12P1超大输入边界防护拖入 6 MB 超大文件或超过 50 份文件时，给出友好中文拦截 Toast 而非标签页卡死崩溃。QA-13P1响应式布局核查在 1440×900、1024×768、768×1024、390×844 四种视口下无横向溢出爆版、无重叠文字、主要按钮可正常点击。QA-14P2BYOK 容错降级测试（仅 AI 增强版）填入错误 API Key 或断网触发批量拆解，单条失败后自动无缝回退至离线规则拆解并汇总提示“已回退离线解析”。QA-15P2视觉基因一致性核查对比《微表情观察室》截图，底色 #090f12、卡片 #111a1e、顶部栏 76px、主按钮 #b7f279、文字对比度与三色语义完全对齐

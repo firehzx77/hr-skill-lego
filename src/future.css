@@ -1,0 +1,22 @@
+.futureAlert{color:#ffbe91}
+.futureBench details{border-top:1px solid var(--line);padding:11px 2px}
+.futureBench details:last-child{padding-bottom:0}
+.futureBench summary{color:#b5cace;font-size:13px}
+.futureBench summary:hover{color:var(--green)}
+.futureChecks{max-height:210px;overflow:auto;margin:12px 0;background:#0e171a;padding:2px 12px;border-radius:8px}
+.futureChecks label{font-size:13px}
+.futureOrg{text-align:center}
+.futureOrg>.row{text-align:left}
+.futureRoot{display:inline-block;background:#21362b;color:#c0f89c;border:1px solid #436845;border-radius:10px;padding:10px 16px}
+.futureFork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(680px,100%);margin:0 auto;padding:19px 0;position:relative}
+.futureFork:before{position:absolute;content:"";top:0;left:50%;height:10px;border-left:1px solid #516a73}
+.futureFork:after{position:absolute;content:"";left:25%;right:25%;top:10px;height:8px;border:1px solid #516a73;border-bottom:0}
+.futureFork>div{background:#16252a;border-radius:10px;padding:10px;border:1px solid #294046;position:relative}
+.futureFork strong,.futureFork small,.futureNodes small{display:block}
+.futureFork strong{color:#96e8d3}
+.futureFork>div:last-child:after{content:"";height:19px;width:1px;position:absolute;left:50%;top:100%;background:#516a73}
+.futureNodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:10px;border-top:1px solid #415760;padding-top:12px;max-height:330px;overflow:auto;margin-bottom:9px}
+.futureNodes button{background:#132126;padding:12px}
+.futureNodes small{margin-top:6px}
+.futurePlan>.row{margin-bottom:8px}
+@media(max-width:550px){.futureFork strong{font-size:17px}.futureFork>div{padding:10px 5px}.futureBench .row>span{display:none}}

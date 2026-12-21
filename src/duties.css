@@ -1,0 +1,55 @@
+.agOps .dutyFrom{grid-column:1/-1;color:#adedd9;border-color:#39635e}
+#view .duBoard{background:#112021;border-color:#2b4645;padding:15px 19px}
+.duBoard .duHead{margin:0}
+.duBoard h3{font-size:17px;margin:0 0 3px}
+.duBoard .duRows{max-height:355px;overflow:auto;margin-top:12px;scrollbar-color:#3e5d59 transparent}
+.duRow{padding:13px 1px 7px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #284042}
+.duRow>div:first-child{flex:1 0 220px;max-width:100%}
+.duRow small,.duTask small{display:block}
+.duStat{font-size:12px;color:#a7dccf}
+.duWarn{font-size:13px;color:#ffd0a0}
+.duOps{display:flex;gap:6px;flex-wrap:wrap}
+.duOps button{font-size:13px;padding:6px 9px}
+.duOps .duAccent{background:#204338;color:#bcf6da;border-color:#41725a}
+dialog:has(#duForm),dialog:has(.duSpec){width:1080px;color:#e8f2ee;scrollbar-width:thin;scrollbar-color:#365754 transparent;padding:18px 23px 0}
+dialog:has(#duForm) #box>.row:first-child,dialog:has(.duSpec) #box>.row:first-child{margin:0;justify-content:space-between}
+dialog:has(.duSpec){width:760px;padding-bottom:12px}
+.duSpec textarea{height:55vh;display:block;margin-top:12px;resize:vertical}
+#duForm{font-size:13px}
+#duForm .duIntro{margin:5px 0 14px;padding:8px 0;border-bottom:1px solid #2c4142}
+#duForm .duIntro label{display:flex;gap:10px;align-items:center;margin:0}
+.duCols{display:grid;grid-template-columns:minmax(285px,36%) minmax(0,1fr);gap:26px}
+.duScope,.duFields{min-width:0}
+.duScope h3,.duFields h3{font-size:16px;color:#bdf19b}
+#duForm input,#duForm textarea,#duForm button,#duForm select{font:inherit;padding:6px 9px}
+#duForm label{margin:5px 0}
+#duForm button{margin:0}
+#duForm .duFields :is(input,textarea){display:block;margin-top:3px;line-height:1.45}
+#duForm .duFields textarea{height:65px;resize:vertical}
+#duForm .duFields h3:not(:first-child){margin-top:13px}
+#duForm .duMini{gap:8px;margin:7px 0}
+#duForm .duMini button{padding:4px 7px;font-size:12px}
+#duForm .duMini label{font-size:12px}
+#duTotals{margin:6px 0 10px;color:#b8ceca}
+#duTaskList{height:min(410px,40vh);padding:3px 9px;overflow:auto;background:#0c1518;border:1px solid #263c40;border-radius:9px;scrollbar-width:thin;scrollbar-color:#435f5b transparent}
+#duTaskList .duTask{display:flex;align-items:flex-start;gap:7px;cursor:pointer;margin:2px 0;padding:8px 4px;border-bottom:1px solid #243437}
+.duTask:has(input:checked){background:#182c28;border-radius:5px}
+.duTask:has(input:checked) div{color:#bdf19b}
+.duTask input{flex:none;margin-top:5px}
+.duPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.duBottom{position:sticky;bottom:0;background:#111a1e;border-top:1px solid #324348;margin-top:12px;padding:10px 0 13px;z-index:2}
+.duBottom .row{margin:0}
+#duError{scroll-margin:20px}
+#duForm input,#duForm textarea{scroll-margin-bottom:95px}
+@media(max-width:800px){
+ .duCols{grid-template-columns:minmax(0,1fr);gap:15px}
+ #duTaskList{height:196px}
+ dialog:has(#duForm){padding:12px 14px 0}
+ .duBottom small{display:none}
+ .duBottom .row{justify-content:flex-end}
+}
+@media(max-width:520px){
+ .duPair{grid-template-columns:minmax(0,1fr)}
+ .duOps button{padding:6px;font-size:12px}
+ .duBottom #duError{font-size:12px;margin-top:0}
+}
