@@ -1,3 +1,13 @@
+## 技能乐高 V2.6 下载
+
+- [DeepSeek 联网完整包](https://github.com/firehzx77/hr-skill-lego/raw/refs/heads/main/v2.6/DeepSeek.zip) · 解压后运行 启动DeepSeek版.cmd（Windows 需 Python 3），使用自己的 API Key。授权后所选 JD 正文、补充知识和匹配词条将发送至 DeepSeek，可能产生费用。请先脱敏。仅通过模拟接口测试。
+- [离线完整包](https://github.com/firehzx77/hr-skill-lego/raw/refs/heads/main/v2.6/Offline.zip) · 解压后打开离线修复版 HTML，无需密钥。
+- [单独下载离线 HTML](https://raw.githubusercontent.com/firehzx77/hr-skill-lego/main/v2.6/Offline.html) · 若浏览器显示源码，请另存为 HTML 后打开。
+
+两个版本均含 8 个领域和 47 条标准任务。证据不足的任务请人工核查。下方为原版本说明。
+
+---
+
 # 技能乐高 V2.2 组织人机分工沙盘
 
 批量导入岗位说明书，拆解任务、推演人机分工、设计智能体职能并追踪试点。
